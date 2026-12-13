@@ -1,80 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Liam Halloran</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Projects — Liam Halloran</title>
+    <meta name="description" content="Projects by Liam Halloran: a Proxmox homelab, a title report automation tool, Discord bots and more.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects — Liam Halloran">
+    <meta property="og:description" content="Projects by Liam Halloran: a Proxmox homelab, a title report automation tool, Discord bots and more.">
+    <meta property="og:image" content="https://liamhalloran.com/images/logo.jpeg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (function (d) {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+            d.className += ' js';
+        })(document.documentElement);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="custom-cursor"></div>
-    <header>
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Liam Halloran, home">LH</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="index.html" class="nav-home">/home</a>
             <a href="about.html">/about</a>
-            <a href="projects.html">/projects</a>
+            <a href="projects.html" aria-current="page">/projects</a>
             <a href="contact.html">/contact</a>
         </nav>
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
+        <div class="header-tools">
+            <span class="header-clock"><span class="sr-only">Time in New York: </span><span data-clock="short">--:--</span> <span data-clock="tz">ET</span></span>
+            <button type="button" class="tool-btn" id="palette-open" aria-haspopup="dialog" aria-label="Open command palette" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <kbd aria-hidden="true">Ctrl K</kbd>
+            </button>
+            <button type="button" class="tool-btn" id="theme-toggle" aria-label="Toggle theme" hidden>
+                <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+        </div>
     </header>
-    <main>
-        <section id="projects" class="content-section">
-            <h2>Projects</h2>
 
-            <h3 class="project-subheading">Currently Working On</h3>
+    <main id="main">
+        <div class="wrap">
+            <header class="page-head">
+                <p class="crumb" style="--d:0"><span>~</span>/projects</p>
+                <h1 style="--d:1">Projects</h1>
+            </header>
+        </div>
 
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Homelab - Proxmox Bare-Metal Server</span>
-                    <p class="project-description">Built a Proxmox VE bare-metal server on a repurposed gaming PC to create a virtualized homelab environment. Deployed a VM running TrueNAS with ZFS for redundant, fault-tolerant storage; Immich for automated mobile media backups; Jellyfin for private media storage and streaming; Pi-hole for DNS-level ad blocking; Home Assistant for smart device automation; Ollama for local AI development; and Tailscale for secure remote access via a mesh VPN. Additional VMs include Kali Linux for penetration testing and Ubuntu for hosting custom Discord bots and multiplayer game servers.</p>
+        <section class="section wrap" aria-labelledby="current-title">
+            <h2 class="group-label" id="current-title"><span class="dot" aria-hidden="true"></span>Currently working on</h2>
+
+            <article class="card project feature" id="homelab" data-reveal>
+                <div>
+                    <p class="chip-row"><span class="chip is-live">In progress</span><span class="chip">Homelab</span></p>
+                    <h3>Homelab — Proxmox Bare-Metal Server</h3>
+                    <p class="desc lead">Built a Proxmox VE bare-metal server on a repurposed gaming PC to create a virtualized homelab environment.</p>
+                    <p class="desc">Everything it runs is on the rack: storage, media, DNS, home automation, local AI, remote access, a penetration-testing box and a host for bots and game servers.</p>
+                </div>
+
+                <div class="rack" role="group" aria-label="What the homelab runs">
+                    <div class="rack-host"><span>Proxmox VE</span><small>Bare metal · repurposed gaming PC</small></div>
+                    <ul class="rack-units">
+                        <li style="--i:0"><i class="led" aria-hidden="true"></i><strong>TrueNAS</strong><span>ZFS for redundant, fault-tolerant storage</span><em>VM</em></li>
+                        <li style="--i:1"><i class="led" aria-hidden="true"></i><strong>Immich</strong><span>Automated mobile media backups</span></li>
+                        <li style="--i:2"><i class="led" aria-hidden="true"></i><strong>Jellyfin</strong><span>Private media storage and streaming</span></li>
+                        <li style="--i:3"><i class="led" aria-hidden="true"></i><strong>Pi-hole</strong><span>DNS-level ad blocking</span></li>
+                        <li style="--i:4"><i class="led" aria-hidden="true"></i><strong>Home Assistant</strong><span>Smart device automation</span></li>
+                        <li style="--i:5"><i class="led" aria-hidden="true"></i><strong>Ollama</strong><span>Local AI development</span></li>
+                        <li style="--i:6"><i class="led" aria-hidden="true"></i><strong>Tailscale</strong><span>Secure remote access via a mesh VPN</span></li>
+                        <li style="--i:7"><i class="led" aria-hidden="true"></i><strong>Kali Linux</strong><span>Penetration testing</span><em>VM</em></li>
+                        <li style="--i:8"><i class="led" aria-hidden="true"></i><strong>Ubuntu</strong><span>Custom Discord bots and multiplayer game servers</span><em>VM</em></li>
+                    </ul>
+                </div>
+            </article>
+
+            <div class="project-grid">
+                <article class="card project" id="title-report" data-reveal style="--i:0">
+                    <p class="chip-row"><span class="chip is-live">In progress</span></p>
+                    <h3>Title Report Automation Tool</h3>
+                    <p class="desc">Tool aimed at assisting in creating Title Reports. Helps users automate processes and document creation. With goals of using AI in the future to further automate.</p>
+                    <dl class="tech">
+                        <dt>Tech used</dt>
+                        <dd>Python</dd>
+                        <dd>Tesseract OCR</dd>
+                    </dl>
+                </article>
+
+                <article class="card project" id="review-site" data-reveal style="--i:1">
+                    <p class="chip-row"><span class="chip is-live">In progress</span></p>
+                    <h3>Review Website</h3>
+                    <p class="desc">A site I'm working on with a couple of friends. Don't want to reveal too many details about it yet.</p>
+                    <div class="redact" aria-hidden="true">
+                        <i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:64%"></i>
+                    </div>
+                    <p class="stamp" aria-hidden="true">Under wraps</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section wrap" aria-labelledby="previous-title">
+            <h2 class="group-label" id="previous-title"><span class="dot off" aria-hidden="true"></span>Previously worked on</h2>
+
+            <div class="project-grid">
+                <article class="card project" id="tenx-tools" data-reveal style="--i:0">
+                    <p class="chip-row"><span class="chip">Past project</span></p>
+                    <h3>TenX Tools — NFT Bot &amp; Discord Bot</h3>
+                    <p class="desc">Bot that allowed users to mass mint and list NFTs, snipe specific tokens below a set price, and manage a portfolio across multiple wallets. Also allowed users to mass enter giveaways. Discord bot to post updates to users about transactions and other alerts.</p>
+                    <dl class="tech">
+                        <dt>Tech used</dt>
+                        <dd>JavaScript</dd>
+                        <dd>TypeScript</dd>
+                        <dd>Ethereum Network</dd>
+                        <dd>Discord</dd>
+                    </dl>
+                </article>
+
+                <article class="card project" id="azeroth-bot" data-reveal style="--i:1">
+                    <p class="chip-row"><span class="chip">Past project</span></p>
+                    <h3>Azeroth Discord Bot</h3>
+                    <p class="desc">Discord bot that allowed users to crosspost between servers, host giveaways, included a calendar to remind server about upcoming events, and gated/allowed access to private sections using reactions to add roles.</p>
+                    <dl class="tech">
+                        <dt>Tech used</dt>
+                        <dd>NodeJS</dd>
+                        <dd>Discord</dd>
+                    </dl>
+                </article>
+            </div>
+        </section>
+
+        <section class="section wrap" aria-labelledby="cta-title">
+            <div class="cta" data-reveal>
+                <span class="bk tl" aria-hidden="true"></span><span class="bk tr" aria-hidden="true"></span><span class="bk bl" aria-hidden="true"></span><span class="bk br" aria-hidden="true"></span>
+                <h2 class="display" id="cta-title">More on <em>GitHub.</em></h2>
+                <div class="cta-actions">
+                    <a class="btn btn-primary" href="https://github.com/LeeJayNY" target="_blank" rel="noopener noreferrer">github.com/LeeJayNY <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                    <a class="btn" href="contact.html">Get in touch</a>
                 </div>
             </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Title Report Automation Tool</span>
-                    <p class="project-description">Tool aimed at assisting in creating Title Reports. Helps users automate processes and document creation. With goals of using AI in the future to further automate.</p>
-                    <p class="project-tech">Tech Used: Python, Tessaract OCR</p>
-                </div>
-            </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Review Website</span>
-                    <p class="project-description">A site I'm working on with a couple of friends. Don't want to reveal too many details about it yet.</p>
-                </div>
-            </div>
-
-            <h3 class="project-subheading">Previously Worked On</h3>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">TenX Tools - NFT Bot & Discord Bot</span>
-                    <p class="project-description">Bot that allowed users to mass mint and list NFTs, snipe specific tokens below a set price, and manage a portfolio across multiple wallets. Also allowed users to mass enter giveaways. Discord bot to post updates to users about transactions and other alerts.</p>
-                    <p class="project-tech">Tech Used: Javascript, Typescript, Ethereum Network, Discord</p>
-                </div>
-            </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Azeroth Discord Bot</span>
-                    <p class="project-description">Discord bot that allowed users to crosspost between servers, host giveaways, included a calendar to remind server about upcoming events, and gated/allowed access to private sections using reactions to add roles.</p>
-                    <p class="project-tech">Tech Used: NodeJS, Discord</p>
-                </div>
-            </div>
-
         </section>
     </main>
 
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <p class="footer-id"><strong>Liam Halloran</strong><br>Cybersecurity and IT • 2026</p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="https://github.com/LeeJayNY" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://twitter.com/LeeJayCrypto" target="_blank" rel="noopener noreferrer">X / Twitter <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://instagram.com/liamleejay" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="mailto:liamhalloran99@gmail.com">Email</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><button type="button" data-sound-toggle hidden>Sound: off</button></li>
+                </ul>
+            </nav>
+        </div>
     </footer>
 
-    <script src="js/main.js" defer></script>
-
+    <script src="js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
-</html> 
+</html>
