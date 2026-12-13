@@ -1,50 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Liam Halloran</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Email Liam Halloran or find him on GitHub, Instagram and Discord.">
+    <title>Contact — Liam Halloran</title>
+    <link rel="icon" href="images/mark.svg">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
 </head>
 <body>
-    <div id="custom-cursor"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
-            <a href="about.html">/about</a>
-            <a href="projects.html">/projects</a>
-            <a href="contact.html">/contact</a>
-        </nav>
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
-    </header>
-    <main>
-        <section id="contact" class="content-section">
-            <h2>Contact</h2>
-            <p>Get in touch via email or find me on social media:</p>
-            
-            <div class="contact-links">
-                <a href="mailto:liamhalloran99@gmail.com" class="contact-button" title="Email">
-                    <img src="images/email.png" alt="Email"> 
-                </a>
-                <a href="https://twitter.com/LeeJayCrypto" target="_blank" rel="noopener noreferrer" class="contact-button" title="Twitter">
-                     <img src="images/twitter.png" alt="X/Twitter">
-                </a>
-                 <a href="https://discordapp.com/users/306188632534941697" target="_blank" rel="noopener noreferrer" class="contact-button" title="Discord">
-                     <img src="images/discord.png" alt="Discord">
-                </a>
+        <div class="wrap bar">
+            <a class="brand" href="index.html" aria-label="Liam Halloran home"><img src="images/mark.svg" width="52" height="34" alt=""></a>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </nav>
+            <div class="tools">
+                <span class="location">New York <time id="clock"></time></span>
+                <button hidden id="theme" aria-label="Light mode" title="Toggle theme"></button>
             </div>
-        </section>
+        </div>
+    </header>
+    <main id="main" class="wrap split">
+        <div>
+            <p class="label">Contact</p>
+            <h1>Get in touch<span>.</span></h1>
+            <p class="lead">Want to talk IT, cybersecurity, or something I’m building? Send me an email or find me on social media.</p>
+            <div class="actions">
+                <a class="button primary" href="mailto:liamhalloran99@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span id="address">liamhalloran99@gmail.com</span></a>
+                <button hidden id="copy" class="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></svg>Copy email</button>
+            </div>
+            <p role="status" id="result"></p>
+        </div>
+        <ul class="channels">
+            <li><a href="https://github.com/LeeJayNY"><img src="images/github-mark.png" width="24" height="24" alt="">GitHub <span>LeeJayNY</span></a></li>
+            <li><a href="https://instagram.com/liamleejay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" stroke="none" fill="currentColor"/></svg>Instagram <span>@liamleejay</span></a></li>
+            <li><a href="https://discordapp.com/users/306188632534941697"><img src="images/discord.png" width="24" height="24" alt="">Discord <span>View profile</span></a></li>
+        </ul>
     </main>
-
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
-    </footer>
-
-    <script src="js/main.js" defer></script>
-
+    <footer class="wrap"><span>© 2026 Liam Halloran</span><a href="privacy.html">Privacy policy</a></footer>
 </body>
-</html> 
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="top" x2="1" y2=".3">
+      <stop stop-color="#245bdb"/><stop offset="1" stop-color="#6facff"/>
+    </linearGradient>
+    <linearGradient id="panel">
+      <stop stop-color="#1b45a7"/><stop offset="1" stop-color="#081e50"/>
+    </linearGradient>
+    <g id="unit" stroke="#82b8ff" stroke-width="1.5">
+      <path d="m100 82 120-60 120 60-120 60z" fill="url(#top)"/>
+      <path d="m100 82 120 60v35l-120-60z" fill="url(#panel)"/>
+      <path d="m220 142 120-60v35l-120 60z" fill="#123483"/>
+      <path d="m115 103 49 24m-49-17 32 16"/>
+      <path d="m204 150-6-3m-6-3-6-3" stroke="#4ff3da" stroke-width="5"/>
+      <path d="M303 113v16m-7-13v16m-7-12v16m-7-13v16m-7-12v16m-7-13v16m-7-12v16"/>
+    </g>
+  </defs>
+  <g stroke="#4886fa">
+    <path d="m4 156 70 35v24l63 32m-84-92 74 37M436 156l-70 35v24l-63 32m84-92-74 37M36 77l130 65M404 77l-130 65"/>
+    <path d="m60 202 160 80 160-80M60 148V72l102-51m216 127V72L276 21" stroke-dasharray="3 6"/>
+    <circle cx="53" cy="155" r="4"/><circle cx="387" cy="155" r="4"/>
+    <path d="M27 116h16m-8-8v16m362-8h16m-8-8v16" stroke-width="2"/>
+  </g>
+  <use href="#unit" y="92"/><use href="#unit" y="46"/><use href="#unit"/>
+  <path d="m179 84 41-21 41 21-41 21z" fill="#1a4ab9" stroke="#bbdbff" stroke-width="2"/>
+  <path d="m202 80 13 6-13 7m17-1 15-7" stroke="white" stroke-width="3"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <linearGradient id="blue" x2="0.24" y2="1">
+      <stop stop-color="#629cff"/><stop offset=".38" stop-color="#2774ff"/>
+      <stop offset=".78" stop-color="#124cca"/><stop offset="1" stop-color="#1047bc" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.45" fill="#092571"/>
+      <circle cx="6" cy="6" r="1.45" fill="#092571"/>
+    </pattern>
+    <pattern id="bits" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#75b4ff"/>
+    </pattern>
+    <path id="plus" d="M-10 0H10M0-10V10"/>
+  </defs>
+  <g stroke="#4c8aff">
+    <circle cx="450" cy="452" r="356" stroke-opacity=".53"/>
+    <circle cx="450" cy="452" r="384" stroke-dasharray="2 12" stroke-width="9" stroke-opacity=".54"/>
+    <path d="M450 38v820M32 452h836M166 168l568 568M734 168 166 736" stroke-opacity=".32"/>
+    <circle cx="450" cy="452" r="329" fill="url(#blue)" stroke="none"/>
+    <circle cx="450" cy="452" r="329" fill="url(#dots)" opacity=".41" stroke="none"/>
+    <g stroke-width="5">
+      <path d="M139 278a356 356 0 0 1 137-137M779 315a356 356 0 0 1 27 137M218 722a356 356 0 0 1-89-115"/>
+    </g>
+    <path d="M-36 580H84l66-66h89m-241 85H90l66-66h53M562 296h129l96-96h110M601 315h116l80-80h53" stroke-width="2"/>
+    <g stroke="#8fc2ff" stroke-width="2">
+      <use href="#plus" x="87" y="155"/><use href="#plus" x="821" y="131"/>
+      <use href="#plus" x="28" y="452"/><use href="#plus" x="872" y="452"/>
+      <use href="#plus" x="87" y="749"/><use href="#plus" x="821" y="749"/>
+    </g>
+  </g>
+  <g fill="#7fbbff">
+    <circle cx="806" cy="452" r="6"/><circle cx="94" cy="452" r="6"/>
+    <circle cx="850" cy="235" r="5"/><circle cx="239" cy="514" r="5"/>
+    <path d="M12 339h96v3H12zm-20 8h38v3H-8zm773 223h118v3H765zm0 9h54v3h-54z"/>
+    <path fill="url(#bits)" d="M20 640h150v48H20zM700 80h70v50h-70z"/>
+  </g>
+</svg>

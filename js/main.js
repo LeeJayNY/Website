@@ -1,106 +1,46 @@
-// js/main.js
+// Apply the saved palette before the first paint. Storage is optional.
+const root = document.documentElement;
+try {
+    if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light';
+} catch { /* Private browsing can disable storage. */ }
 
-// Wrap everything in a DOMContentLoaded listener to ensure elements exist
 document.addEventListener('DOMContentLoaded', () => {
+    const theme = document.querySelector('#theme');
+    theme.hidden = false;
+    theme.setAttribute('aria-pressed', root.dataset.theme === 'light');
+    theme.addEventListener('click', () => {
+        const light = root.dataset.theme !== 'light';
+        root.dataset.theme = light ? 'light' : 'dark';
+        theme.setAttribute('aria-pressed', light);
+        try {
+            localStorage.setItem('theme', root.dataset.theme);
+        } catch { /* The switch still works on this page. */ }
+    });
 
-    // --- Custom Cursor Script --- 
-    const cursor = document.getElementById('custom-cursor');
-    if (cursor) { // Check if cursor element exists
-        let targetX = -100;
-        let targetY = -100;
-        let currentX = -100;
-        let currentY = -100;
-        const lagFactor = 0.05;
-        const stopThreshold = 1;
-        let animationFrameId = null;
-
-        function lerp(start, end, factor) {
-            return start + (end - start) * factor;
-        }
-
-        function updateCursor() {
-            currentX = lerp(currentX, targetX, lagFactor);
-            currentY = lerp(currentY, targetY, lagFactor);
-            const dx = targetX - currentX;
-            const dy = targetY - currentY;
-            const distanceSquared = dx * dx + dy * dy;
-            cursor.style.left = currentX + 'px';
-            cursor.style.top = currentY + 'px';
-            cursor.style.opacity = (distanceSquared < stopThreshold * stopThreshold) ? '0' : '1';
-            animationFrameId = requestAnimationFrame(updateCursor);
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            targetX = e.clientX;
-            targetY = e.clientY;
-            cursor.style.opacity = '1';
-        });
-        document.addEventListener('mouseleave', () => {
-            cursor.style.opacity = '0';
-        });
-        document.addEventListener('mouseenter', (e) => {
-            targetX = e.clientX;
-            targetY = e.clientY;
-            cursor.style.opacity = '1';
-        });
-        animationFrameId = requestAnimationFrame(updateCursor);
+    const time = document.querySelector('#clock');
+    const ny = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+    });
+    function tick() {
+        const now = new Date();
+        time.dateTime = now.toISOString();
+        time.textContent = ny.format(now);
+        setTimeout(tick, 60000 - now.getTime() % 60000);
     }
+    tick();
 
-    // --- Theme Toggle Script --- 
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) { // Check if button exists
-        const moonIcon = themeToggle.querySelector('.moon-icon');
-        const sunIcon = themeToggle.querySelector('.sun-icon');
-        const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-        const currentTheme = localStorage.getItem('theme');
-
-        function applyTheme(theme) {
-            document.body.classList.toggle('light-mode', theme === 'light');
-            if (moonIcon && sunIcon) { // Check if icons exist
-                moonIcon.style.display = theme === 'light' ? 'block' : 'none';
-                sunIcon.style.display = theme === 'light' ? 'none' : 'block';
-            }
-        }
-
-        let initialTheme = currentTheme || 'dark'; // Default to dark if no theme saved
-        applyTheme(initialTheme);
-
-        themeToggle.addEventListener('click', () => {
-            let newTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
-            applyTheme(newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-
-        prefersDarkScheme.addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                applyTheme(e.matches ? 'dark' : 'light');
+    const copy = document.querySelector('#copy');
+    if (copy && navigator.clipboard) {
+        copy.hidden = false;
+        copy.addEventListener('click', async () => {
+            const email = document.querySelector('#address');
+            const result = document.querySelector('#result');
+            try {
+                await navigator.clipboard.writeText(email.textContent);
+                result.textContent = 'Email copied';
+            } catch {
+                result.textContent = 'Select the address to copy it manually.';
             }
         });
     }
-
-    // --- Dynamic Time Script --- 
-    const timeElement = document.getElementById('current-time');
-    if (timeElement) { // Only run if the time element exists (on index.html)
-        function updateDateTime() {
-            const now = new Date();
-            const options = {
-                timeZone: 'America/New_York',
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true
-            };
-            const formattedDateTime = now.toLocaleString('en-US', options).replace(' at', ' •');
-            timeElement.textContent = `Currently ${formattedDateTime} for me.`;
-        }
-
-        // Update time immediately and then every minute
-        updateDateTime();
-        setInterval(updateDateTime, 60000); // Update every 60 seconds
-    }
-
-    // Weather script fully removed
-
-}); // End DOMContentLoaded listener 
+});

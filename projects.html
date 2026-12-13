@@ -1,80 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Liam Halloran</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A look inside Liam Halloran’s Proxmox homelab, title report automation tool, and past software projects.">
+    <title>Projects — Liam Halloran</title>
+    <link rel="icon" href="images/mark.svg">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
 </head>
 <body>
-    <div id="custom-cursor"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
-            <a href="about.html">/about</a>
-            <a href="projects.html">/projects</a>
-            <a href="contact.html">/contact</a>
-        </nav>
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
+        <div class="wrap bar">
+            <a class="brand" href="index.html" aria-label="Liam Halloran home"><img src="images/mark.svg" width="52" height="34" alt=""></a>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="tools">
+                <span class="location">New York <time id="clock"></time></span>
+                <button hidden id="theme" aria-label="Light mode" title="Toggle theme"></button>
+            </div>
+        </div>
     </header>
-    <main>
-        <section id="projects" class="content-section">
-            <h2>Projects</h2>
-
-            <h3 class="project-subheading">Currently Working On</h3>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Homelab - Proxmox Bare-Metal Server</span>
-                    <p class="project-description">Built a Proxmox VE bare-metal server on a repurposed gaming PC to create a virtualized homelab environment. Deployed a VM running TrueNAS with ZFS for redundant, fault-tolerant storage; Immich for automated mobile media backups; Jellyfin for private media storage and streaming; Pi-hole for DNS-level ad blocking; Home Assistant for smart device automation; Ollama for local AI development; and Tailscale for secure remote access via a mesh VPN. Additional VMs include Kali Linux for penetration testing and Ubuntu for hosting custom Discord bots and multiplayer game servers.</p>
-                </div>
+    <main id="main" class="wrap projects">
+        <h1>Projects<span>.</span></h1>
+        <section aria-labelledby="current">
+            <h2 class="heading" id="current">In progress</h2>
+            <div class="work">
+                <article id="homelab">
+                    <img src="images/server.svg" width="440" height="292" alt="">
+                    <p class="label">Infrastructure</p>
+                    <h3>Proxmox homelab</h3>
+                    <p>I turned a gaming PC into a bare-metal server running Proxmox VE. Its virtual machines give me a place to try new tools while hosting the services I use at home.</p>
+                    <details>
+                        <summary>What’s running</summary>
+                        <ul>
+                            <li><strong>Storage &amp; media.</strong> TrueNAS with ZFS for redundant storage, Immich for automatic mobile backups, and Jellyfin for private media streaming.</li>
+                            <li><strong>Networking.</strong> Pi-hole for DNS-level ad blocking and Tailscale for remote access over a mesh VPN.</li>
+                            <li><strong>Automation &amp; AI.</strong> Home Assistant for smart devices and Ollama for local AI development.</li>
+                            <li><strong>Lab &amp; hosting.</strong> Kali Linux for penetration testing and Ubuntu for my Discord bots and multiplayer game servers.</li>
+                        </ul>
+                    </details>
+                </article>
+                <article>
+                    <p class="label">Automation</p>
+                    <h3>Title Report Automation Tool</h3>
+                    <p>I’m building a tool to automate the repetitive steps in creating title reports, including generating documents. I’d like to explore using AI for more of that work.</p>
+                    <p class="stack">Python · Tesseract OCR</p>
+                </article>
+                <article>
+                    <p class="label">Web development</p>
+                    <h3>Review website</h3>
+                    <p>I’m building a review site with a couple of friends. We’re keeping the details under wraps for now.</p>
+                </article>
             </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Title Report Automation Tool</span>
-                    <p class="project-description">Tool aimed at assisting in creating Title Reports. Helps users automate processes and document creation. With goals of using AI in the future to further automate.</p>
-                    <p class="project-tech">Tech Used: Python, Tessaract OCR</p>
-                </div>
+        </section>
+        <section aria-labelledby="past">
+            <h2 class="heading" id="past">Past projects</h2>
+            <div class="work">
+                <article>
+                    <p class="label">Ethereum &amp; Discord</p>
+                    <h3>TenX Tools</h3>
+                    <p>The NFT bot let users mint and list in bulk, buy specific tokens below a set price, track portfolios across wallets, and enter giveaways in batches. A companion Discord bot sent transaction updates and other alerts.</p>
+                    <p class="stack">JavaScript · TypeScript · Ethereum · Discord</p>
+                </article>
+                <article>
+                    <p class="label">Community tools</p>
+                    <h3>Azeroth Discord Bot</h3>
+                    <p>A bot for crossposting between servers, running giveaways, and reminding members about events on a shared calendar. Members could react to a message to get a role and access private channels.</p>
+                    <p class="stack">Node.js · Discord</p>
+                </article>
             </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Review Website</span>
-                    <p class="project-description">A site I'm working on with a couple of friends. Don't want to reveal too many details about it yet.</p>
-                </div>
-            </div>
-
-            <h3 class="project-subheading">Previously Worked On</h3>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">TenX Tools - NFT Bot & Discord Bot</span>
-                    <p class="project-description">Bot that allowed users to mass mint and list NFTs, snipe specific tokens below a set price, and manage a portfolio across multiple wallets. Also allowed users to mass enter giveaways. Discord bot to post updates to users about transactions and other alerts.</p>
-                    <p class="project-tech">Tech Used: Javascript, Typescript, Ethereum Network, Discord</p>
-                </div>
-            </div>
-
-            <div class="project-box">
-                <div class="project-info">
-                    <span class="project-title">Azeroth Discord Bot</span>
-                    <p class="project-description">Discord bot that allowed users to crosspost between servers, host giveaways, included a calendar to remind server about upcoming events, and gated/allowed access to private sections using reactions to add roles.</p>
-                    <p class="project-tech">Tech Used: NodeJS, Discord</p>
-                </div>
-            </div>
-
         </section>
     </main>
-
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
-    </footer>
-
-    <script src="js/main.js" defer></script>
-
+    <footer class="wrap"><span>© 2026 Liam Halloran</span><a href="privacy.html">Privacy policy</a></footer>
 </body>
-</html> 
+</html>

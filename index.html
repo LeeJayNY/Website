@@ -1,134 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liam Halloran</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Liam Halloran, IT Manager at Hampton Jitney in New York. Experience, cybersecurity certifications and software projects.">
+    <title>Liam Halloran — IT &amp; Cybersecurity</title>
+    <link rel="icon" href="images/mark.svg">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
 </head>
 <body>
-    <div id="custom-cursor"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
-            <a href="about.html">/about</a>
-            <a href="projects.html">/projects</a>
-            <a href="contact.html">/contact</a>
-        </nav>
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
+        <div class="wrap bar">
+            <a class="brand" href="index.html" aria-label="Liam Halloran home"><img src="images/mark.svg" width="52" height="34" alt=""></a>
+            <nav aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="tools">
+                <span class="location">New York <time id="clock"></time></span>
+                <button hidden id="theme" aria-label="Light mode" title="Toggle theme"></button>
+            </div>
+        </div>
     </header>
-    <main>
-        <section id="about" class="content-section about-layout">
-            <!-- Text and Links Container -->
-            <div class="about-left">
-                <div class="about-text">
-                    <h1>Liam Halloran</h1>
-                    <p>IT Specialist and tech enthusiast from New York. Currently learning cybersecurity, software development, and how to leverage AI to make life easier.</p>
+    <main id="main">
+        <section class="hero" aria-labelledby="name">
+            <div class="wrap intro">
+                <div class="bio">
+                    <p class="label">IT &amp; Cybersecurity</p>
+                    <h1 id="name">Liam Halloran<span>.</span></h1>
+                    <p class="lead">I’m an <strong>IT Manager at Hampton Jitney</strong> in New York. I build software, study cybersecurity, and experiment with AI to make everyday tasks easier.</p>
+                    <p class="print-contact">liamhalloran99@gmail.com · liamhalloran.com · github.com/LeeJayNY</p>
+                    <div class="actions">
+                        <a class="button primary" href="projects.html">View projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                        <a class="button" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Get in touch</a>
+                    </div>
+                    <div class="social">
+                        <a href="https://github.com/LeeJayNY"><img src="images/github-mark.png" alt="GitHub" width="23" height="23"></a>
+                        <a href="https://discordapp.com/users/306188632534941697"><img src="images/discord.png" alt="Discord" width="24" height="24"></a>
+                        <a href="https://instagram.com/liamleejay" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" stroke="none" fill="currentColor"/></svg></a>
+                    </div>
                 </div>
-                 <!-- Social Links (using placeholders, ideally replace with SVGs) -->
-                <div class="social-links">
-                    <a href="https://github.com/LeeJayNY" target="_blank" rel="noopener noreferrer" title="GitHub" class="social-icon">
-                        <img src="images/github-mark.png" alt="GitHub">
-                    </a>
-                    <a href="https://twitter.com/LeeJayCrypto" target="_blank" rel="noopener noreferrer" title="Twitter" class="social-icon">
-                        <img src="images/twitter.png" alt="X/Twitter"> <!-- Assuming x.svg -->
-                    </a>
-                    <a href="https://instagram.com/liamleejay" title="Instagram" class="social-icon instagram-icon-link">
-                        <img src="images/instagram.png" alt="Instagram">
-                    </a>
+                <div class="art" aria-hidden="true">
+                    <img src="images/portrait.webp" width="900" height="900" fetchpriority="high" alt="">
                 </div>
-                <!-- Dynamic Info Placeholders -->
-                <div class="dynamic-info">
-                    <p><span class="icon">&#128340;</span> <span id="current-time">Loading time...</span></p>
-                </div>
-            </div>
-            <!-- Profile Picture -->
-            <img src="images/logo.jpeg" alt="Liam Halloran Logo" class="profile-picture">
-        </section>
-
-        <!-- Experience Boxes Section -->
-        <section id="experience-boxes" class="experience-section">
-             <div class="experience-box">
-                <div class="job-info">
-                    <span class="job-title">IT Manager </span>
-                    <span class="company-name">Hampton Jitney</span>
-                </div>
-                <span class="job-dates">9/2025 - Present</span>
-            </div>
-            <div class="experience-box">
-                <div class="job-info">
-                    <span class="job-title">IT Specialist & Abstract Reader</span>
-                    <span class="company-name">Manor Abstract</span>
-                </div>
-                <span class="job-dates">2/2020 - 8/2025</span>
-            </div>
-             <div class="experience-box">
-                <div class="job-info">
-                    <span class="job-title">Software Developer & Community Manager</span>
-                    <span class="company-name">TenX Tools</span>
-                </div>
-                <span class="job-dates">11/2022 - 8/2023</span>
-            </div>
-             <div class="experience-box">
-                <div class="job-info">
-                    <span class="job-title">Help Desk Specialist</span>
-                    <span class="company-name">Cornerstone Land Abstract</span>
-                </div>
-                 <!-- Combining date ranges -->
-                <span class="job-dates">6/2013 - 8/2016, 1/2018 - 3/2019</span>
             </div>
         </section>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="content-section">
-            <h2>Certifications</h2>
-            <div class="certifications-row">
-                <!-- CompTIA Security+ -->
-                <a class="cert-box" href="https://www.credly.com/badges/fbb5a011-40cd-4f11-bbe9-d85854bc7b3f" target="_blank" rel="noopener">
-                    <img src="images/comptia-securityplus.png" alt="CompTIA Security+ Badge" class="cert-badge">
-                    <div class="cert-info">
-                        <div class="cert-title">CompTIA Security+</div>
-                        <div class="cert-desc">Industry-standard certification validating baseline skills in cybersecurity and best practices for IT security professionals.</div>
-                    </div>
-                </a>
-                <!-- Google Cybersecurity Professional -->
-                <a class="cert-box" href="https://www.credly.com/badges/95bc4b39-ea3c-4a74-a0bf-9b5701a9b377" target="_blank" rel="noopener">
-                    <img src="images/google-cybersecurity.png" alt="Google Cybersecurity Professional Badge" class="cert-badge">
-                    <div class="cert-info">
-                        <div class="cert-title">Google Cybersecurity Professional</div>
-                        <div class="cert-desc">Comprehensive program covering cybersecurity foundations, tools, and hands-on labs for real-world defense skills.</div>
-                    </div>
-                </a>
-                <!-- Microsoft Azure Fundamentals -->
-                <a class="cert-box" href="https://learn.microsoft.com/api/credentials/share/en-us/LiamHalloran-3467/A9EFD3C36C7703F2?sharingId=6E900381BC6D82EF" target="_blank" rel="noopener">
-                    <img src="images/azure-fundamentals.png" alt="Microsoft Azure Fundamentals Badge" class="cert-badge">
-                    <div class="cert-info">
-                        <div class="cert-title">Microsoft Certified: Azure Fundamentals (AZ-900)</div>
-                        <div class="cert-desc">Validates foundational knowledge of cloud services and how they are provided with Microsoft Azure.</div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
+        <div class="wrap resume">
+            <section aria-labelledby="experience">
+                <h2 id="experience" class="heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></svg>
+                    Experience
+                </h2>
+                <ol class="jobs">
+                    <li>
+                        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M5 7h14M7 19v2m10-2v2M8 15.5h1m6 0h1"/></svg></div>
+                        <div><h3>IT Manager</h3><p>Hampton Jitney</p></div>
+                        <span class="dates">Sep 2025 – <span>Present</span></span>
+                    </li>
+                    <li>
+                        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21V3h10v18m0-13h5v13M9 7h2m-2 4h2m-2 4h2m-1 4v2"/></svg></div>
+                        <div><h3>IT Specialist &amp; Abstract Reader</h3><p>Manor Abstract</p></div>
+                        <span class="dates">Feb 2020 – Aug 2025</span>
+                    </li>
+                    <li>
+                        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></div>
+                        <div><h3>Software Developer &amp; Community Manager</h3><p>TenX Tools</p></div>
+                        <span class="dates">Nov 2022 – Aug 2023</span>
+                    </li>
+                    <li>
+                        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v6q0 4-5 4h-3"/><rect x="3" y="11" width="5" height="7" rx="2"/><rect x="16" y="11" width="5" height="7" rx="2"/></svg></div>
+                        <div><h3>Help Desk Specialist</h3><p>Cornerstone Land Abstract</p></div>
+                        <span class="dates">Jan 2018 – Mar 2019<br>Jun 2013 – Aug 2016</span>
+                    </li>
+                </ol>
+            </section>
+            <section aria-labelledby="certs">
+                <h2 id="certs" class="heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="m7.5 14.5-1 7.5 5.5-3 5.5 3-1-7.5M9.5 9l1.7 1.7 3.5-3.5"/></svg>
+                    Certifications
+                </h2>
+                <ul class="credentials">
+                    <li><a href="https://www.credly.com/badges/fbb5a011-40cd-4f11-bbe9-d85854bc7b3f">
+                        <img src="images/comptia-securityplus.png" alt="" width="56" height="56">
+                        <div><h3>CompTIA Security+</h3><p>Core cybersecurity skills and IT security best practices.</p></div>
+                    </a></li>
+                    <li><a href="https://www.credly.com/badges/95bc4b39-ea3c-4a74-a0bf-9b5701a9b377">
+                        <img src="images/google.webp" alt="" width="56" height="56">
+                        <div><h3>Google Cybersecurity Professional</h3><p>Security fundamentals, defense tools and hands-on labs.</p></div>
+                    </a></li>
+                    <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/LiamHalloran-3467/A9EFD3C36C7703F2?sharingId=6E900381BC6D82EF">
+                        <img src="images/azure-fundamentals.png" alt="" width="56" height="56">
+                        <div><h3>Microsoft Certified: Azure Fundamentals</h3><p>Cloud concepts and Microsoft Azure services (AZ-900).</p></div>
+                    </a></li>
+                </ul>
+            </section>
+        </div>
     </main>
-
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
-    </footer>
-
-    <!-- Replaced inline script with link to external file -->
-    <script src="js/main.js" defer></script>
-
-    <!-- 
-     <script>
-        // KEEPING CURSOR AND THEME TOGGLE SCRIPTS (Copied from index.html)
-        // ... Removed inline script content ...
-     </script>
-     -->
-
+    <footer class="wrap"><span>© 2026 Liam Halloran</span><a href="privacy.html">Privacy policy</a></footer>
 </body>
-</html> 
+</html>

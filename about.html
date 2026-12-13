@@ -1,59 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Liam Halloran</title> <!-- Changed Title -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="About Liam Halloran, a New York IT specialist with a love of cybersecurity, software development and travel.">
+    <title>About — Liam Halloran</title>
+    <link rel="icon" href="images/mark.svg">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
 </head>
 <body>
-    <div id="custom-cursor"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-        <!-- Link initials to home page -->
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
-            <a href="about.html">/about</a>
-            <!-- <a href="experience.html">/experience</a> --> <!-- Removed -->
-            <a href="projects.html">/projects</a>
-            <!-- <a href="skills.html">/skills</a> --> <!-- Removed -->
-            <a href="contact.html">/contact</a>
-        </nav>
-        <!-- Theme Toggle Button with Icon Placeholders -->
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
+        <div class="wrap bar">
+            <a class="brand" href="index.html" aria-label="Liam Halloran home"><img src="images/mark.svg" width="52" height="34" alt=""></a>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html" aria-current="page">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="tools">
+                <span class="location">New York <time id="clock"></time></span>
+                <button hidden id="theme" aria-label="Light mode" title="Toggle theme"></button>
+            </div>
+        </div>
     </header>
-    <main>
-        <!-- Main content for About page -->
-        <section id="about" class="content-section">
-            <!-- <img src="images/placeholder.jpg" alt="About Liam Halloran" class="profile-picture"> -->
-
-            <!-- Text Container -->
-            <h2>About Me</h2>
-            <!-- Added image below heading -->
-            <img src="images/image.jpg" alt="Liam Halloran" class="about-page-image">
-            <p>
-                Hey there! I'm a 26 year old IT Specialist and tech enthusiast from New York with a strong interest in cybersecurity and software development. I'm passionate about finding creative solutions to complex problems and am always on the lookout for new challenges to grow my skills. When I'm not working on cybersecurity or code, you can usually find me watching sports, playing some video games, riffing on my guitar or hanging out with my amazing girlfriend. I love to get out and travel as much as I can. I have visited 35+ countries and counting! You can reach me over on my <a href="contact.html">socials</a>.
-            </p>
-        </section>
-
+    <main id="main" class="wrap split">
+        <article class="story">
+            <p class="label">About me</p>
+            <h1>Hey, I’m Liam<span>.</span></h1>
+            <p>I’m a 26-year-old IT specialist and tech enthusiast from New York. I manage IT at Hampton Jitney, and I’m especially interested in cybersecurity and software development.</p>
+            <p>I like problems that give me an excuse to learn something new. My <a href="projects.html#homelab">homelab</a> started with a gaming PC. Now it runs everything from my photo backups to a local AI setup.</p>
+            <h2>Off the clock</h2>
+            <p>I’m usually watching sports, playing video games, riffing on my guitar, or hanging out with my amazing girlfriend. I travel whenever I can. So far, I’ve visited <strong>35+ countries</strong> and counting!</p>
+            <div class="actions">
+                <a class="button primary" href="contact.html">Get in touch</a>
+                <a class="button" href="index.html#experience">View experience</a>
+            </div>
+        </article>
+        <figure class="photo">
+            <img src="images/about.webp" alt="Liam in a red soccer jersey, posing for a mirror selfie with his girlfriend" width="812" height="1120">
+        </figure>
     </main>
-
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
-    </footer>
-
-    <!-- Replaced inline script with link to external file -->
-    <script src="js/main.js" defer></script>
-
-    <!-- 
-     <script>
-        // KEEPING CURSOR AND THEME TOGGLE SCRIPTS (Copied from index.html)
-        // ... Removed inline script content ...
-     </script>
-     -->
-
+    <footer class="wrap"><span>© 2026 Liam Halloran</span><a href="privacy.html">Privacy policy</a></footer>
 </body>
-</html> 
+</html>
