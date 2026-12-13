@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b1d18"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#e8eee9" stroke-width="3"/>
+  <text x="32" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="26" fill="#e8eee9">LH</text>
+  <circle cx="51" cy="13" r="4" fill="#ff5b4a"/>
+</svg>
