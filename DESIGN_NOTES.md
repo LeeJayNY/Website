@@ -1,85 +1,95 @@
-# Design notes — "Contour" (opus-5.5 branch)
+# Design notes: "Visor" (opus-5.5, round two)
 
-## Concept
+## The essential idea
 
-The whole site is built out of the LH avatar. That illustration has a deep-green
-background with flowing topographic lines and a red heads-up display on the
-visor. I turned those into the design system: a live **topographic contour map**
-behind every page (marching squares over 3D noise, drawn on a canvas), forest
-green with paper-white type, and **HUD red** for anything that's live, current
-or interactive. Underneath it's a security-ops field manual: a "subject" frame
-around the portrait, a service-record timeline, verified credentials, a
-classified project, and a working terminal.
+Round one ("Contour") built the whole site out of Liam's avatar: the green
+background with its topographic swirls, and the red heads-up display on the
+visor. Then it buried that under machinery: a live contour-map canvas, HUD
+frames, a Gantt timeline, a terminal, a custom reticle cursor, scan-line type,
+a theme toggle.
 
-Type: **Bricolage Grotesque** for display and body (it has character without
-being a gimmick) and **JetBrains Mono** for labels, data and nav. The surname
-and page titles use a **scan-line fill**, so they read like a HUD readout.
+With the machinery gone, what's left is the stronger idea:
 
-## What changed
+**One field of the avatar's green. Big paper-white type. One red bar, the
+visor, and it only ever marks what's happening now.**
 
-- **Removed** `valentine.html`, `images/heart.gif`, `images/yippee.gif`,
-  `images/valentine.jpg`, `sounds/love.mp3`, `sounds/error.mp3` (and the empty
-  `sounds/` dir). Nothing links to them. Also removed the PNG/SVG icons that
-  nothing uses anymore (`github*.png`, `twitter.png`, `instagram.png`,
-  `discord.png`, `email.png`, `moon/sun.png|svg`); icons are now inline SVG.
-- **Untouched:** `CNAME`, `.github/workflows/static.yml`.
-- **Home** (`index.html`): a big type hero with a HUD-framed avatar, an
-  "at a glance" strip (live New York clock, current role, what I'm learning,
-  certs), and a scrolling marquee of the stack. **Experience** is a to-scale
-  Gantt timeline from 2013 to now. The overlapping TenX/Manor years and the
-  split Cornerstone stints are finally easy to see, and the current bar grows
-  with the calendar. Below that: **certifications** as tilting, holo-sheen
-  cards that link to Credly and Microsoft Learn, an **On the bench** teaser of
-  projects, and a "Say hello" CTA.
-- **About:** the bio is split into a lead line and paragraphs (same facts),
-  plus a taped polaroid of the photo, stats (26 / 35+ countries / 3 certs) and
-  "Off the clock" cards (sports, games, guitar, travel).
-- **Projects:** numbered case cards with Active/Archived badges and tech
-  chips. The homelab gets a **stack diagram** showing each service and VM with
-  its role. The review website is shown as a **CLASSIFIED** card with redaction
-  bars, since its blurb says it's under wraps.
-- **Contact:** a huge email address with a copy-to-clipboard button, plus
-  cards for Email, Discord, X, GitHub and Instagram.
-- **Privacy:** restyled as a document with a sticky table of contents and
-  numbered sections. The text is unchanged.
-- **New `404.html`**, which GitHub Pages serves for missing URLs. It uses
-  root-absolute asset paths, so it works at any depth.
-- **Terminal easter egg:** press `/` (or `` ` ``, or Ctrl/⌘+K, or the `>_`
-  button) to open a real little shell. Commands: `help`, `whoami`, `ls`,
-  `cd <page>`, `experience`, `certs`, `socials`, `email`, `neofetch`, `time`,
-  `theme`, `clear`, `exit`, plus a few jokes (`sudo`, `rm`). It has history
-  (↑/↓) and tab-completion.
-- **Cursor:** the old laggy dot is gone. On mouse devices, a red reticle now
-  follows *alongside* the native cursor and locks into a diamond over anything
-  clickable. Under the cursor, the contour lines glow red like sonar.
-- **Theme:** dark (forest night) and light (survey-chart paper). The choice is
-  saved, and an inline head script applies it before first paint so there's no
-  flash.
-- **Images:** recompressed `logo.jpeg` (136K → 44K) and `image.jpg`
-  (164K → 60K), and resized `google-cybersecurity.png` (424K → 36K).
+That's the whole system. The red bar shows up in four places, and each one
+means "current":
 
-## Accessibility and performance
+- next to the live New York clock on the home page
+- next to the current job (Hampton Jitney, 9/2025 – Present)
+- next to "Currently working on" on Projects
+- under the current page in the nav (and as the hover state for links)
 
-- Semantic landmarks, a skip link, one `h1` per page, descriptive alt text,
-  `aria-current` on the nav, and "opens in a new tab" hints for screen readers.
-- Visible `:focus-visible` rings. The terminal is a native `<dialog>` that
-  traps focus, closes with Esc, and returns focus when it closes.
-- Colour contrast checked at roughly 5:1 or better for body and muted text in
-  both themes.
-- `prefers-reduced-motion` turns off the canvas animation (one static frame
-  instead), the reticle, the tilt, scrambles, reveals and the marquee.
-- Scrambled headings keep their real text in an `sr-only` span.
-- No framework and no build step: one CSS file and one deferred JS file. The
-  canvas runs at about 24fps, pauses when the tab is hidden, and starts during
-  idle time.
-- Verified at 1440px and 390px: no console errors, no broken
-  images/links/anchors (103 refs checked), and no horizontal overflow.
+Everything else is green and paper, so the red is easy to spot.
 
-## What I'd do next
+## Hierarchy
 
-- Self-host the two fonts (woff2 subsets) to drop the Google Fonts round-trip.
-- Add a proper 1200×630 Open Graph card image. It currently uses the avatar.
-- Write short case studies per project (screenshots of the homelab dashboard,
-  a before/after title report), linked from the project cards.
-- If Liam wants it, add a "Now" or "Writing" section for homelab and security
-  notes. The design already has a slot for it in the home page rhythm.
+Each page has one loud thing:
+
+- **Home:** the name, set at up to 14rem. On wide screens it runs into the
+  portrait. Experience and Certifications follow as plain ruled rows, with
+  role and cert names large and dates and descriptions muted. The page ends
+  with a single oversized "Get in touch".
+- **About:** "Hey there!", then the photo and bio, with the one standout fact
+  (35+ countries) set as a big number.
+- **Projects:** the page title, then a two-column editorial layout. The section
+  label sits in a narrow left column and the projects stack on the right.
+  Project names are the big type, and tech stacks are a quiet line under each.
+- **Contact:** the email address, as large as the viewport allows. Socials are
+  a quiet list below it.
+- **Privacy:** a readable document. The text is unchanged; the date is now a
+  small meta line instead of a big italic.
+- **404:** a huge "404" and two ways out.
+
+There are three type sizes that matter: display, row titles, and body. Muted
+text (#cad4d0 on #3d5b56, about 4.9:1) handles all secondary information.
+
+## What I stripped (about 70% of round one)
+
+- The animated topographic canvas and the red "sonar" glow under the cursor
+- The HUD frame around the portrait and the scan-line fill on headings
+- The custom reticle cursor
+- The terminal easter egg (`/` shell, neofetch, and so on) and its `<dialog>`
+- The dark/light theme toggle (now one confident palette, no toggle)
+- The Gantt experience timeline (now plain dated rows)
+- The tilting, holo-sheen cert cards (now rows with the real badge, linking to
+  Credly or Microsoft Learn)
+- The stack marquee, the "at a glance" strip, and the stats row
+- The project case cards, Active/Archived badges, tech chips, numbering, and
+  the homelab stack diagram
+- The CLASSIFIED/redaction treatment on the review website
+- The taped polaroid and the "Off the clock" cards on About
+- The sticky TOC and numbered sections on Privacy
+- The copy-to-clipboard button on Contact
+- The second font (JetBrains Mono). It's one family now: Inter Tight.
+- About 700 lines of JavaScript. `js/main.js` is now around 20 lines and only
+  updates the clock.
+
+## What remains
+
+- The palette, sampled from the avatar: green `#3d5b56`, paper `#f3efe6`, red
+  `#f05a4f`
+- The avatar itself, with its square edges faded so it sits in the page
+- One typeface (Inter Tight, 400 to 800)
+- Thin rules between rows, and a brighter rule to open each split section
+- The red bar as the only accent
+- The favicon: the green square with the red visor bar
+
+## Housekeeping
+
+- Deleted `valentine.html`, `images/heart.gif`, `images/yippee.gif`,
+  `images/valentine.jpg`, `sounds/love.mp3`, and `sounds/error.mp3`. Also
+  removed the unused icon PNGs/SVGs (social icons, sun/moon).
+- `CNAME` and `.github/workflows/static.yml` are untouched.
+- Recompressed `logo.jpeg`, `image.jpg`, and `google-cybersecurity.png`.
+- Every fact on the site comes from the original pages. No new claims.
+- Accessibility: a skip link, one `h1` per page, `aria-current` in the nav,
+  alt text on content images (badges are decorative next to their linked
+  names), "opens in a new tab" hints on external links, visible
+  `:focus-visible` rings, and a `prefers-reduced-motion` fallback for the few
+  transitions.
+- Tested locally. I reviewed it visually at 390, 1024, and 1440px and checked
+  for horizontal overflow at 320, 768, and 1920px too (none on any page). An
+  HTTP crawl of all 6 pages found no broken internal links or assets, and the
+  only script (the clock) runs without errors.
