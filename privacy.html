@@ -1,55 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Liam Halloran</title>
+    <title>Privacy Policy — Liam Halloran</title>
+    <meta name="description" content="Privacy policy for Hermes, a personal assistant application operated by Liam Halloran for his own use.">
+    <meta name="theme-color" content="#0a1210">
+    <link rel="canonical" href="https://liamhalloran.com/privacy.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="custom-cursor"></div>
-    <header>
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top wrap">
+        <a class="brand" href="index.html" aria-label="Liam Halloran, home">LH</a>
+        <nav aria-label="Primary">
             <a href="about.html">/about</a>
             <a href="projects.html">/projects</a>
             <a href="contact.html">/contact</a>
         </nav>
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
+        <button type="button" id="theme-toggle" aria-label="Switch theme" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
         </button>
     </header>
-    <main>
-        <section id="privacy" class="content-section">
-            <h2>Privacy Policy</h2>
-            <p><em>Last updated: November 8, 2026</em></p>
 
-            <p>This policy covers "Hermes," a personal assistant application operated by Liam Halloran for his own use. It is not offered to the public.</p>
+    <main id="main" class="wrap">
+        <header class="page-head">
+            <h1>Privacy Policy</h1>
+        </header>
 
-            <h3>What it accesses</h3>
-            <p>With the account owner's explicit consent through Google sign-in, Hermes may access Google account data (Gmail, Calendar, Drive, Docs, Sheets, and Contacts) only for the Google accounts that authorized it.</p>
+        <div class="policy">
+            <p class="label">Last updated: November 8, 2026</p>
 
-            <h3>How data is used</h3>
-            <p>Data is used solely to perform tasks requested by the account owner, such as reading or drafting email, checking or adding calendar events, and working with documents. It is not used for advertising, profiling, or training AI models.</p>
+            <div class="prose">
+                <p>This policy covers "Hermes," a personal assistant application operated by Liam Halloran for his own use. It is not offered to the public.</p>
 
-            <h3>Storage and sharing</h3>
-            <p>OAuth tokens are stored on a private, self-hosted server controlled by the owner. Google user data is not sold, rented, or shared with third parties. Hermes's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+                <h2>What it accesses</h2>
+                <p>With the account owner's explicit consent through Google sign-in, Hermes may access Google account data (Gmail, Calendar, Drive, Docs, Sheets, and Contacts) only for the Google accounts that authorized it.</p>
 
-            <h3>Revoking access</h3>
-            <p>Access can be revoked at any time from <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>.</p>
+                <h2>How data is used</h2>
+                <p>Data is used solely to perform tasks requested by the account owner, such as reading or drafting email, checking or adding calendar events, and working with documents. It is not used for advertising, profiling, or training AI models.</p>
 
-            <h3>Contact</h3>
-            <p>Questions: <a href="mailto:liamhalloran99@gmail.com">liamhalloran99@gmail.com</a></p>
-        </section>
+                <h2>Storage and sharing</h2>
+                <p>OAuth tokens are stored on a private, self-hosted server controlled by the owner. Google user data is not sold, rented, or shared with third parties. Hermes's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+                <h2>Revoking access</h2>
+                <p>Access can be revoked at any time from <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>.</p>
+
+                <h2>Contact</h2>
+                <p>Questions: <a href="mailto:liamhalloran99@gmail.com">liamhalloran99@gmail.com</a></p>
+            </div>
+        </div>
     </main>
 
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
+    <footer class="foot wrap">
+        <p>Liam Halloran<br>Cybersecurity and IT • 2026</p>
+        <p><a href="privacy.html" aria-current="page">Privacy</a></p>
     </footer>
 
     <script src="js/main.js" defer></script>
-
 </body>
 </html>

@@ -1,641 +1,553 @@
-/* Basic Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* liamhalloran.com
+   One typeface (Archivo), three colours, and coral reserved for "now".
+   Plain CSS, no build step. */
+
+@font-face {
+    font-family: "Archivo";
+    src: url("fonts/archivo-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
 }
 
-/* Theme Variables */
+/* ---------- Tokens ---------- */
 :root {
-    --bg-color: #1a1a1a;
-    --text-color: #e0e0e0;
-    --heading-color: #ffffff;
-    --link-color: #aaa;
-    --link-hover-color: #e0e0e0;
-    --border-color: #444;
-    --button-bg: #333;
-    --button-text: #e0e0e0;
-    --button-hover-bg: #555;
-    --initials-color: #ccc; /* Color for initials */
+    --bg: #0a1210;
+    --ink: #e6eee9;
+    --muted: #9cb2a9;
+    --sage: #86a79b;
+    --line: rgba(134, 167, 155, .3);
+    --now: #ff5d52;
+
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --split: minmax(0, 5fr) minmax(0, 7fr);
+    --split-gap: clamp(1.5rem, 5vw, 5rem);
+
+    color-scheme: dark;
 }
 
-body.light-mode {
-    --bg-color: #f4f4f4;
-    --text-color: #333;
-    --heading-color: #000;
-    --link-color: #555;
-    --link-hover-color: #000;
-    --border-color: #ccc;
-    --button-bg: #e0e0e0;
-    --button-text: #333;
-    --button-hover-bg: #c7c7c7;
-    --initials-color: #555;
+[data-theme="light"] {
+    --bg: #e7ece5;
+    --ink: #0d1a16;
+    --muted: #44584f;
+    --sage: #486c5e;
+    --line: rgba(13, 26, 22, .22);
+    --now: #bd3228;
+
+    color-scheme: light;
 }
 
-/* Hide default cursor and style custom one */
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
-    /* cursor: none; */ /* REMOVED: Hide the default cursor */
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
     line-height: 1.6;
-    display: flex; /* Use flexbox */
-    flex-direction: column; /* Stack elements vertically */
-    align-items: center; /* Center content horizontally */
-    padding: 2rem; /* Keep padding */
-    min-height: 100vh; /* Ensure body takes full viewport height */
-    transition: background-color 0.3s ease, color 0.3s ease;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
 }
 
-header {
-    width: 100%;
-    max-width: 600px; /* Max width for content */
-    margin-bottom: 2rem;
-    display: flex; /* Use flexbox for alignment */
-    justify-content: space-between; /* Space out nav and button */
-    align-items: center; /* Vertically align items */
+main { flex: 1; }
+
+img { display: block; max-width: 100%; height: auto; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; transition: color .15s; }
+button { font: inherit; color: inherit; transition: color .15s; }
+
+::selection { background: var(--now); color: var(--bg); }
+
+:focus-visible {
+    outline: 3px solid var(--now);
+    outline-offset: 4px;
 }
 
-nav {
-    display: flex;
-    justify-content: flex-start; /* Align nav links to the start */
-    gap: 1rem; /* Space between nav links */
-    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+.wrap {
+    width: min(100% - 2 * var(--gutter), 1500px);
+    margin-inline: auto;
 }
 
-nav a {
-    color: var(--link-color);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.3s ease;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-nav a:hover,
-nav a:focus {
-    color: var(--link-hover-color);
-}
-
-main {
-    width: 100%;
-    max-width: 600px; /* Max width for content */
-    text-align: center; /* Center content within main */
-    flex-grow: 1; /* Allow main content to grow and push footer down */
-}
-
-.content-section {
-    /* Add padding or margin as needed */
-    margin-bottom: 2rem;
-}
-
-/* Styling for the about section to align image and text */
-/* #about.content-section { */ /* Renamed class for specificity */
-.about-layout {
-    display: flex;
-    align-items: flex-start; /* Align items to the top */
-    justify-content: center; /* Horizontally center the flex items */
-    gap: 2rem; /* Increased space */
-    text-align: left; /* Keep text left-aligned */
-    flex-wrap: wrap-reverse; /* Wrap picture below text on small screens */
-}
-
-.about-left {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem; /* Space between text, social links, dynamic info */
-    max-width: 400px; /* Constrain width to allow text wrapping without affecting layout */
-}
-
-/* Keep profile picture styles */
-.profile-picture {
-    width: 100px; /* Adjust size as needed */
-    height: 100px;
-    border-radius: 50%; /* Make it circular */
-    object-fit: cover; /* Prevent image distortion */
-    border: 2px solid var(--border-color); /* Optional border */
-    flex-shrink: 0; /* Prevent image from shrinking */
-    position: relative; /* Allow nudging with top/bottom/left/right */
-    top: -150px; /* Reset to a smaller value for readjustment */
-}
-
-.about-text {
-    /* No specific styles needed currently, acts as a container */
-}
-
-/* Ensure h1 within about-text has no top margin */
-.about-text h1 {
-    margin-top: 0;
-}
-
-h1 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: var(--heading-color);
-}
-
-p {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-}
-
-.contact-info {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    margin-bottom: 1rem; /* Add space before social links */
-}
-
-.contact-info span,
-.contact-info a {
-    margin-right: 0.5rem;
-}
-
-.contact-info a {
-    color: var(--link-color);
+.skip {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 10;
+    padding: .6rem 1rem;
+    background: var(--now);
+    color: var(--bg);
+    font-weight: 700;
     text-decoration: none;
 }
+.skip:focus { top: .75rem; }
 
-.contact-info a:hover {
-    color: var(--link-hover-color);
+/* ---------- Type ---------- */
+h1, h2, .display {
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: .86;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+}
+
+/* Sized so the longest words ("Projects", "Certifications") always fit the row. */
+h1 { font-size: min(12.4vw, 12.5rem); }
+h2 { font-size: min(7.9vw, 5.5rem); }
+
+h3 {
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+}
+
+.label {
+    font-size: .8125rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.3;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sage);
+}
+
+.prose a,
+.text-link {
     text-decoration: underline;
+    text-decoration-color: var(--sage);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+}
+.prose a:hover,
+.text-link:hover { color: var(--now); text-decoration-color: currentColor; }
+
+/* One arrow, drawn once. Rotated for links that leave the site. */
+.arr {
+    display: inline-block;
+    width: .62em;
+    height: .62em;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5'%3E%3Cpath d='M1 12h20M12.5 3.5 21 12l-8.5 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5'%3E%3Cpath d='M1 12h20M12.5 3.5 21 12l-8.5 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.arr.out { transform: rotate(-45deg); }
+
+/* ---------- Header ---------- */
+.top {
+    display: flex;
+    align-items: center;
+    gap: clamp(.75rem, 2.5vw, 2rem);
+    padding-block: 1.1rem;
 }
 
-/* Style for section headings (initially hidden by inline style) */
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--heading-color);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
-}
-
-/* Add more styles for lists, etc., within sections as needed */
-
-footer {
-    width: 100%;
-    max-width: 600px; /* Match main content width */
-    /* margin-top: 4rem; */ /* Remove margin-top, flexbox handles spacing */
-    padding: 1rem 0; /* Add padding top and bottom */
-    border-top: 1px solid var(--border-color); /* Separator line */
-    text-align: center; /* Center footer text */
-    font-size: 0.8rem;
-    color: var(--link-color); /* Use dimmer text color */
-    margin-top: auto; /* Push footer to the bottom */
-}
-
-#custom-cursor {
-    position: fixed; /* Position relative to the viewport */
-    width: 15px;      /* Size of the circle */
-    height: 15px;
-    border: 1px solid var(--text-color); /* Use theme color for border */
-    border-radius: 50%; /* Makes it a circle */
-    pointer-events: none; /* Allows clicks to pass through */
-    z-index: 9999;       /* Ensure it's on top */
-    /* Offset slightly so the pointer tip is centered, not the top-left */
-    transform: translate(-50%, -50%);
-    /* Optional: Add a smooth transition */
-    transition: transform 0.1s ease-out; /* Adjust timing as needed */
-    opacity: 1; /* Start visible */
-    transition: transform 0.1s ease-out, opacity 0.2s ease-out; /* Add opacity transition */
-    left: -100px; /* Start off-screen */
-    top: -100px;
-}
-
-/* Optional: Change cursor appearance on hoverable elements (like links) */
-body a:hover ~ #custom-cursor {
-    width: 25px; /* Make it slightly larger */
-    height: 25px;
-    background-color: rgba(224, 224, 224, 0.2); /* Add a subtle background */
-    /* Consider theming this background color too */
-}
-
-/* Link around initials */
-.initials-link {
+.brand {
+    margin-right: auto;
+    font-size: 1.35rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -.02em;
     text-decoration: none;
-    color: inherit; /* Inherit color from .initials */
 }
 
-/* Initials Styling */
-.initials {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--initials-color);
-    /* Adjust margin/padding as needed */
-}
-
-/* Theme Toggle Button */
-#theme-toggle {
-    background: none;
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    padding: 0;
-    cursor: pointer;
-    border-radius: 4px;
-    width: 32px; /* Square size */
-    height: 32px;
+.top nav {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    gap: clamp(.9rem, 2.5vw, 2rem);
 }
 
-#theme-toggle:hover {
-    background-color: var(--button-hover-bg);
-}
-
-/* Theme Icons inside button */
-.theme-icon {
-    width: 18px; /* Adjust icon size */
-    height: 18px;
-}
-
-/* Hide one icon based on JS */
-.moon-icon {
-    /* display: none;  Set by JS */
-}
-.sun-icon {
-    /* display: none;  Set by JS */
-    filter: invert(1); /* Invert the colors */
-}
-
-/* Styling for Social Icons */
-.social-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.social-icon {
-    display: inline-flex; /* Use flex for centering icon/text if needed */
-    align-items: center;
-    justify-content: center;
-    width: 32px; /* Size of the icon button */
-    height: 32px;
-    border-radius: 50%; /* Circular icons */
-    background-color: var(--button-bg);
-    /* color: var(--button-text); */ /* No longer needed for text */
-    text-decoration: none;
-    /* font-size: 0.8rem; */ /* No longer needed for text */
-    /* font-weight: bold; */ /* No longer needed for text */
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-    padding: 6px; /* Add padding around the image */
-}
-
-/* Style the image inside the social icon link */
-.social-icon img {
-    display: block; /* Remove extra space below image */
-    width: 100%;   /* Make image fill the padded space */
-    height: 100%;
-    object-fit: contain; /* Ensure icon aspect ratio is maintained */
-    transition: filter 0.3s ease; /* Add transition for filter */
-    filter: invert(1); /* Invert by default (dark mode) */
-}
-
-/* Slightly enlarge specific icons if needed */
-.instagram-icon-link img {
-    transform: scale(1.5); /* Make 10% larger */
-}
-
-/* UN-Invert social icons in light mode */
-body.light-mode .social-icon img {
-    /* filter: invert(1); */ /* Old rule - remove */
-    filter: invert(0); /* Or filter: none; */
-}
-
-.social-icon:hover {
-    background-color: var(--button-hover-bg);
-}
-
-/* Styling for Dynamic Info Placeholders */
-.dynamic-info {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    margin-top: 0.5rem;
-}
-
-.dynamic-info p {
-    margin-bottom: 0.3rem;
-}
-
-.dynamic-info .icon {
-    margin-right: 0.5em;
-    /* Consider using SVG icons here too */
-}
-
-/* Experience Section Styling */
-.experience-section {
-    margin-top: 3rem; /* Space above experience boxes */
-    display: flex;
-    flex-direction: column;
-    gap: 1rem; /* Space between boxes */
-}
-
-.experience-box {
-    background-color: var(--button-bg); /* Use button background for contrast */
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: space-between; /* Push dates to the right */
-    align-items: center;
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-}
-
-/* Optional hover effect */
-/* .experience-box:hover {
-    background-color: var(--button-hover-bg);
-} */
-
-.job-info {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-}
-
-.job-title {
-    font-weight: bold;
-    color: var(--text-color);
+.top nav a {
+    padding-block: .55rem;
     font-size: 1rem;
-}
-
-.company-name {
-    font-size: 0.9rem;
-    color: var(--link-color);
-}
-
-.job-dates {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    text-align: right;
-    white-space: nowrap; /* Prevent dates from wrapping */
-    margin-left: 1rem; /* Ensure space between info and dates */
-}
-
-/* Project Section Styling */
-.project-subheading {
-    font-size: 1.2rem;
-    color: var(--heading-color);
-    margin-top: 2.5rem; /* Space above subheading */
-    margin-bottom: 1rem;
-    text-align: left; /* Align subheadings left */
-    /* border-bottom: 1px solid var(--border-color); */ /* Removed */
-    /* padding-bottom: 0.3rem; */ /* Removed */
-}
-
-/* Align first subheading better */
-#projects h3:first-of-type {
-    margin-top: 1.5rem;
-}
-
-.project-box {
-    background-color: var(--button-bg); /* Use button background for contrast */
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin-bottom: 1rem; /* Space between boxes */
-    /* Removed flex display from experience box */
-    text-align: left; /* Align text left within the box */
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-}
-
-.project-info {
-    /* Container for project details */
-}
-
-.project-title {
-    display: block; /* Ensure it takes full width */
-    font-weight: bold;
-    color: var(--text-color);
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-}
-
-.project-description {
-    font-size: 0.95rem;
-    color: var(--text-color);
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-}
-
-.project-tech {
-    font-size: 0.85rem;
-    color: var(--link-color); /* Dimmer color for tech used */
-    font-style: italic;
-}
-
-/* Styling for image on About page */
-.about-page-image {
-    display: block; /* Needed for margin auto centering */
-    margin: 1.5rem auto; /* Add vertical space and center horizontally */
-    max-width: 60%; /* Reduced size */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 15px; /* Adjust for desired roundness */
-    border: 1px solid var(--border-color); /* Optional border */
-}
-
-/* Style link within about page paragraph */
-#about p a {
-    color: inherit; /* Use the parent paragraph's text color */
-    /* text-decoration: underline; */ /* Keep default underline or uncomment to enforce */
-}
-
-/* Contact Page Specific Styles */
-.contact-links {
-    margin-top: 2rem; /* Space above buttons */
-    display: flex;
-    flex-direction: row;
-    justify-content: center; /* Center buttons horizontally */
-    gap: 1.5rem; /* Adjust space between buttons */
-}
-
-.contact-button {
-    display: inline-flex; /* Align icon and text */
-    align-items: center;
-    justify-content: center;
-    width: 100px; /* Doubled size */
-    height: 100px;
-    border-radius: 50%;
-    background-color: var(--button-bg);
+    font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--border-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
-    padding: 20px; /* Increased padding for larger size */
 }
 
-.contact-button:hover {
-    background-color: var(--button-hover-bg);
+.brand:hover,
+.top nav a:hover,
+.top nav a[aria-current="page"] { color: var(--now); }
+
+#theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: -.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+#theme-toggle:hover { color: var(--now); }
+#theme-toggle svg { width: 1.3rem; height: 1.3rem; }
+
+/* ---------- Home: hero ---------- */
+.hero {
+    container-type: inline-size;
+    padding-top: clamp(.5rem, 2vw, 2rem);
 }
 
-.contact-button img {
-    width: 100%; /* Let image fill the padded area */
-    height: 100%;
-    object-fit: contain;
-    transition: filter 0.3s ease;
-    filter: invert(1); /* Invert icons in dark mode by default */
+.hero-grid {
+    /* The ink of "HALLORAN" is 7.12em wide at this weight and width, so this fills the row edge to edge. */
+    --name: calc(100cqi / 7.12);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 33cqi;
+    grid-template-rows: 1fr auto auto;
+    column-gap: 4cqi;
 }
 
-/* UN-Invert contact button icons in light mode */
-body.light-mode .contact-button img {
-    filter: invert(0);
+.name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 12.5vw;
+    font-size: var(--name);
+    line-height: .82;
+    margin-left: -.07em;
+    white-space: nowrap;
+}
+.name span { display: block; }
+
+.lede {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 21em;
+    padding-bottom: 2rem;
+    font-size: clamp(1.3rem, 2.5cqi, 2.2rem);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -.01em;
 }
 
-/* Add more space below experience section */
-.experience-section {
-    margin-bottom: 2.5rem;
-}
-
-/* Certifications Section - horizontal layout */
-.certifications-row {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    align-items: stretch;
-    margin-top: 0.5rem;
-}
-
-.cert-box {
-    background-color: var(--button-bg);
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    border: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1.2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    text-decoration: none;
-    color: var(--text-color);
-    transition: background-color 0.3s, box-shadow 0.3s;
+.avatar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
     width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
+    /* The bottom tenth of the illustration is cropped off; nothing else is. */
+    aspect-ratio: 10 / 9;
+    object-fit: cover;
+    object-position: top;
+    /* Stands on the baseline of "Liam", in the space that shorter word leaves open. */
+    margin-bottom: calc(var(--name) * .895);
 }
 
-.cert-box:hover, .cert-box:focus {
-    background-color: var(--button-hover-bg);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-    color: var(--link-hover-color);
+.hero-foot {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    margin-top: clamp(1rem, 2cqi, 1.75rem);
+    font-size: 1rem;
+    font-weight: 500;
 }
 
-.cert-badge {
-    width: 70px;
-    height: 70px;
-    object-fit: contain;
-    border-radius: 6px;
-    background: #fff;
-    border: 1px solid var(--border-color);
-    flex-shrink: 0;
+.clock {
+    display: flex;
+    align-items: baseline;
+    gap: .6em;
+}
+.clock::before {
+    content: "";
+    flex: none;
+    width: .6em;
+    height: .6em;
+    border-radius: 50%;
+    background: var(--now);
 }
 
-.cert-info {
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.75rem;
+}
+.links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .4em;
+    text-decoration: none;
+}
+.links a:hover { color: var(--now); }
+
+/* ---------- Sections ---------- */
+.section { padding-top: clamp(5rem, 12vw, 10rem); }
+.section > h2 { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+
+.page-head { padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 6vw, 5rem); }
+
+/* ---------- Experience: every job on one time axis ---------- */
+.axis,
+.job {
+    display: grid;
+    grid-template-columns: var(--split);
+    column-gap: var(--split-gap);
+}
+
+.axis span {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: .6rem;
+}
+
+.jobs { border-top: 1px solid var(--line); }
+
+.job {
+    align-items: center;
+    row-gap: 1rem;
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.job h3 { font-size: clamp(1.3rem, 2.3vw, 2rem); }
+.job p { color: var(--muted); }
+.job.is-now .dates { color: var(--now); }
+
+.track {
+    position: relative;
+    height: clamp(1rem, 2.6vw, 2.25rem);
+}
+.track span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--s) / var(--total) * 100%);
+    width: calc((var(--e, var(--total)) - var(--s)) / var(--total) * 100%);
+    background: var(--sage);
+}
+.job.is-now .track span { background: var(--now); }
+
+/* ---------- Certifications ---------- */
+.certs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem var(--split-gap);
+}
+
+.certs li {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    flex: 1;
+    gap: .75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
 }
 
-.cert-title {
-    font-weight: bold;
-    font-size: 1.05rem;
-    margin-bottom: 0.4rem;
-    color: var(--heading-color);
+.certs img { width: 6rem; height: 6rem; object-fit: contain; margin-bottom: .75rem; }
+.certs h3 { font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
+.certs h3 a { text-decoration: none; }
+.certs h3 a::after { content: ""; position: absolute; inset: 0; }
+.certs p { color: var(--muted); }
+.certs .label {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    margin-top: auto;
+    padding-top: .5rem;
+    color: var(--ink);
+}
+.certs li:hover h3,
+.certs li:hover .label { color: var(--now); }
+
+/* ---------- The one big link that closes each page ---------- */
+.next {
+    display: block;
+    margin-top: clamp(5rem, 12vw, 10rem);
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+}
+.next .display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25em;
+    margin-top: .2em;
+    font-size: min(10.5vw, 11rem);
+}
+.next:hover { color: var(--now); }
+
+/* ---------- Projects ---------- */
+.group + .group { margin-top: clamp(4rem, 9vw, 7rem); }
+.group > .label { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.group.is-now > .label { color: var(--now); }
+
+.project {
+    display: grid;
+    grid-template-columns: var(--split);
+    gap: 1.25rem var(--split-gap);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
 }
 
-.cert-desc {
-    font-size: 0.92rem;
-    color: var(--text-color);
-    margin-top: 0.1rem;
-    text-align: left;
+.project h3 { font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.04; }
+.project h3 span {
+    display: block;
+    margin-top: .5rem;
+    font-size: .5em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+.project-body { display: grid; gap: 1.5rem; max-width: 46rem; }
+.project .tech { color: var(--muted); }
+
+.services div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding-block: .55rem;
+    border-top: 1px solid var(--line);
+}
+.services dt { font-weight: 700; }
+.services dd { color: var(--muted); }
+
+/* ---------- About ---------- */
+.about {
+    display: grid;
+    grid-template-columns: var(--split);
+    gap: 2rem var(--split-gap);
+    align-items: start;
+}
+.about img { width: 100%; }
+.about .prose {
+    display: grid;
+    gap: 1.25em;
+    max-width: 34em;
+    font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+    line-height: 1.45;
 }
 
-@media (max-width: 800px) {
-    .cert-box {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 0.7rem;
-        padding: 1.2rem 0.7rem;
-    }
-    .cert-info {
-        align-items: center;
-    }
-    .cert-desc {
-        text-align: left;
-    }
-    .experience-section {
-        margin-bottom: 1.5rem;
-    }
+.stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-items: last baseline;
+    gap: 0 clamp(1rem, 3vw, 3rem);
+    margin-top: clamp(5rem, 12vw, 10rem);
+}
+.stat .display { font-size: min(30vw, 26rem); line-height: .8; }
+.stat span:last-child { font-size: clamp(1.3rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.2; }
+
+/* ---------- Contact ---------- */
+.intro {
+    max-width: 30em;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+    line-height: 1.4;
 }
 
-/* --- Responsive Design --- */
-@media (max-width: 600px) {
-    body {
-        padding: 1rem; /* Reduce body padding */
-    }
+.reach { border-top: 1px solid var(--line); }
+.reach a {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) auto;
+    align-items: baseline;
+    gap: .25rem var(--split-gap);
+    padding-block: clamp(1.1rem, 2.2vw, 1.75rem);
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+}
+.reach .display { font-size: clamp(1.75rem, 5.4vw, 5.25rem); line-height: .95; }
+.reach .handle { font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 500; color: var(--muted); overflow-wrap: anywhere; }
+.reach .arr { font-size: clamp(1.75rem, 4vw, 3.25rem); }
+.reach a:hover,
+.reach a:hover .handle { color: var(--now); }
 
-    /* Homepage About Section adjustments */
-    .about-layout {
-        gap: 1rem; /* Reduce gap when potentially wrapped */
-    }
+/* ---------- Privacy ---------- */
+.policy {
+    display: grid;
+    grid-template-columns: var(--split);
+    gap: 1.5rem var(--split-gap);
+}
+.policy .prose { max-width: 40rem; }
+.policy .prose h2 {
+    margin: 2.75rem 0 .6rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    text-transform: none;
+}
 
-    .about-left {
-        text-align: center; /* Center text when stacked */
-        max-width: 100%; /* Allow text block to take full width when stacked */
-        /* Re-center social icons */
-        align-items: center;
-    }
-    
-    .social-links {
-        justify-content: center; /* Center social icons within the .about-left block */
-    }
-    
-    .profile-picture {
-         /* Optionally reduce size further on mobile */
-        /* width: 80px; 
-           height: 80px; */
-        /* margin-top: 0; */ /* Already handled by position static */
-        /* top: 0; */ /* Already handled by position static */
-        position: static; /* Reset position: relative */
-        top: auto; /* Explicitly reset top offset */
-    }
+/* ---------- 404 ---------- */
+.lost { padding-block: clamp(2rem, 8vw, 6rem); }
+.lost h1 { font-size: min(34vw, 30rem); line-height: .8; }
+.lost p { margin-top: 1.5rem; font-size: clamp(1.3rem, 2.5vw, 2.2rem); font-weight: 500; }
 
-    /* Contact Page Icons adjustments */
-    .contact-links {
-        flex-direction: column; /* Stack vertically */
-        align-items: center; /* Center items horizontally when stacked */
-        gap: 1rem; /* Adjust vertical gap */
-    }
+/* ---------- Footer ---------- */
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    margin-top: clamp(4rem, 10vw, 8rem);
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    color: var(--muted);
+}
+.foot.after-next { margin-top: 0; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--now); }
 
-    .contact-button {
-        width: 80px; /* Reduce size slightly */
-        height: 80px;
-        padding: 15px;
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+    .certs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .certs li {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: .5rem 1.25rem;
+        padding-block: 1.5rem;
     }
+    .certs img { grid-row: 1 / span 3; width: 4.5rem; height: 4.5rem; margin: 0; }
+    .certs li > :not(img) { grid-column: 2; }
+}
 
-    /* About Page Image adjustments */
-    .about-page-image {
-        max-width: 80%; /* Allow image to be larger relative to small screen */
-    }
+@media (max-width: 760px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .name { grid-row: 1; }
+    .avatar { grid-column: 1; grid-row: 2; margin: 1rem 0 0; }
+    .lede { grid-row: 3; padding: 1.5rem 0 0; }
+    .hero-foot { grid-row: 4; flex-direction: column; margin-top: 1.5rem; }
 
-    /* Experience/Project Box adjustments */
-    .experience-box,
-    .project-box {
-        padding: 1rem 1.2rem; /* Reduce padding slightly */
-        flex-direction: column; /* Stack job info and dates if needed */
-        align-items: flex-start; /* Align items left when stacked */
-        gap: 0.5rem;
-    }
+    .axis, .job, .project, .about, .policy { grid-template-columns: minmax(0, 1fr); }
+    .axis span { grid-column: 1; }
 
-    .job-dates {
-         text-align: left; /* Align dates left when stacked */
-         margin-left: 0;
-         font-size: 0.8rem; /* Slightly smaller */
-    }
+    .reach a { grid-template-columns: minmax(0, 1fr) auto; }
+    .reach .display, .reach .handle { grid-column: 1; }
+    .reach .arr { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 
-    .project-subheading {
-        text-align: center; /* Center subheadings on mobile */
-    }
+    .services div { grid-template-columns: 8rem minmax(0, 1fr); }
+}
 
-    /* Add space above footer on mobile */
-    .experience-section {
-        margin-bottom: 2rem; 
-    }
-} 
+@media (max-width: 380px) {
+    .top nav { gap: .7rem; }
+    .top nav a { font-size: .9375rem; }
+}
+
+@media print {
+    .top nav, #theme-toggle, .next, .skip { display: none; }
+}
