@@ -1,59 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Liam Halloran</title> <!-- Changed Title -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Liam Halloran</title>
+  <meta name="description" content="A little about me, my work in IT and software development, and my cybersecurity and cloud certifications.">
+  <link rel="icon" href="/images/lh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div id="custom-cursor"></div>
-    <header>
-        <!-- Link initials to home page -->
-        <a href="index.html" class="initials-link"><div class="initials">LH</div></a>
-        <nav>
-            <a href="about.html">/about</a>
-            <!-- <a href="experience.html">/experience</a> --> <!-- Removed -->
-            <a href="projects.html">/projects</a>
-            <!-- <a href="skills.html">/skills</a> --> <!-- Removed -->
-            <a href="contact.html">/contact</a>
-        </nav>
-        <!-- Theme Toggle Button with Icon Placeholders -->
-        <button id="theme-toggle" aria-label="Toggle theme">
-            <img src="images/moon.svg" alt="Dark mode" class="theme-icon moon-icon">
-            <img src="images/sun.svg" alt="Light mode" class="theme-icon sun-icon">
-        </button>
-    </header>
-    <main>
-        <!-- Main content for About page -->
-        <section id="about" class="content-section">
-            <!-- <img src="images/placeholder.jpg" alt="About Liam Halloran" class="profile-picture"> -->
-
-            <!-- Text Container -->
-            <h2>About Me</h2>
-            <!-- Added image below heading -->
-            <img src="images/image.jpg" alt="Liam Halloran" class="about-page-image">
-            <p>
-                Hey there! I'm a 26 year old IT Specialist and tech enthusiast from New York with a strong interest in cybersecurity and software development. I'm passionate about finding creative solutions to complex problems and am always on the lookout for new challenges to grow my skills. When I'm not working on cybersecurity or code, you can usually find me watching sports, playing some video games, riffing on my guitar or hanging out with my amazing girlfriend. I love to get out and travel as much as I can. I have visited 35+ countries and counting! You can reach me over on my <a href="contact.html">socials</a>.
-            </p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Liam Halloran<br>
-        Cybersecurity and IT • 2026</p>
-    </footer>
-
-    <!-- Replaced inline script with link to external file -->
-    <script src="js/main.js" defer></script>
-
-    <!-- 
-     <script>
-        // KEEPING CURSOR AND THEME TOGGLE SCRIPTS (Copied from index.html)
-        // ... Removed inline script content ...
-     </script>
-     -->
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="home" href="/"><img src="/images/lh.svg" width="65" height="40" alt="Liam Halloran home"></a>
+    <nav aria-label="Main">
+      <a href="/about.html" aria-current="page">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="inside">
+    <div class="story">
+      <div>
+        <h1>Hi, I’m <i>Liam</i><span>.</span></h1>
+        <p class="lead">I manage IT at Hampton Jitney in New York. I also write software and study cybersecurity.</p>
+        <p>I used to read title abstracts for a living. Now I’m building a tool to turn title searches into reports. It’s one of the <a href="/projects.html">projects</a> I work on outside of my day job.</p>
+        <p>Off the clock, I play guitar, watch sports, play video games and spend time with my girlfriend. I’ve traveled to more than 35 countries and I’m still counting.</p>
+      </div>
+      <img src="/images/image.jpg" width="812" height="1120" alt="My girlfriend and me taking a mirror selfie">
+    </div>
+    <section class="spread">
+      <h2>Experience</h2>
+      <div>
+        <article>
+          <h3>Hampton Jitney</h3>
+          <p>IT Manager</p>
+          <p class="dates">Sep 2025 – Present</p>
+        </article>
+        <article>
+          <h3>Manor Abstract</h3>
+          <p>IT Specialist &amp; Abstract Reader</p>
+          <p class="dates">Feb 2020 – Aug 2025</p>
+        </article>
+        <article>
+          <h3>TenX Tools</h3>
+          <p>Software Developer &amp; Community Manager</p>
+          <p class="dates">Nov 2022 – Aug 2023</p>
+        </article>
+        <article>
+          <h3>Cornerstone Land Abstract</h3>
+          <p>Help Desk Specialist</p>
+          <p class="dates">Jun 2013 – Aug 2016, Jan 2018 – Mar 2019</p>
+        </article>
+      </div>
+    </section>
+    <section class="spread">
+      <h2>Certifications</h2>
+      <div>
+        <a class="external" href="https://www.credly.com/badges/fbb5a011-40cd-4f11-bbe9-d85854bc7b3f">CompTIA Security+</a>
+        <a class="external" href="https://www.credly.com/badges/95bc4b39-ea3c-4a74-a0bf-9b5701a9b377">Google Cybersecurity Professional</a>
+        <a class="external" href="https://learn.microsoft.com/api/credentials/share/en-us/LiamHalloran-3467/A9EFD3C36C7703F2?sharingId=6E900381BC6D82EF">Microsoft Certified: Azure Fundamentals (AZ-900)</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/LeeJayNY">GitHub</a>
+    <a href="mailto:liamhalloran99@gmail.com">Email</a>
+    <a href="/privacy.html">Privacy</a>
+  </footer>
 </body>
-</html> 
+</html>

@@ -1,641 +1,249 @@
-/* Basic Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
 }
 
-/* Theme Variables */
+@font-face {
+  font-family: Fraunces;
+  src: url('fonts/fraunces-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-    --bg-color: #1a1a1a;
-    --text-color: #e0e0e0;
-    --heading-color: #ffffff;
-    --link-color: #aaa;
-    --link-hover-color: #e0e0e0;
-    --border-color: #444;
-    --button-bg: #333;
-    --button-text: #e0e0e0;
-    --button-hover-bg: #555;
-    --initials-color: #ccc; /* Color for initials */
+  --ink: #17181c;
+  --paper: #faf7ef;
+  --orange: #ff4c22;
+  --rule: #c8c5bf;
+  --space: clamp(3rem, 6vw, 6rem);
 }
 
-body.light-mode {
-    --bg-color: #f4f4f4;
-    --text-color: #333;
-    --heading-color: #000;
-    --link-color: #555;
-    --link-hover-color: #000;
-    --border-color: #ccc;
-    --button-bg: #e0e0e0;
-    --button-text: #333;
-    --button-hover-bg: #c7c7c7;
-    --initials-color: #555;
-}
+* { box-sizing: border-box; }
 
-/* Hide default cursor and style custom one */
 body {
-    /* cursor: none; */ /* REMOVED: Hide the default cursor */
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    display: flex; /* Use flexbox */
-    flex-direction: column; /* Stack elements vertically */
-    align-items: center; /* Center content horizontally */
-    padding: 2rem; /* Keep padding */
-    min-height: 100vh; /* Ensure body takes full viewport height */
-    transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  width: min(88%, 80rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 clamp(1.0625rem, 1.4vw, 1.25rem)/1.55 'DM Sans', Arial, sans-serif;
+  letter-spacing: -.018em;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+main { flex: 1; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-color: var(--orange); text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #a82a00; outline-offset: 5px; }
+.skip { position: absolute; left: 6%; top: 1rem; background: var(--paper); padding: .75em; z-index: 1; }
+.skip:not(:focus) { transform: translateY(-200%); }
+
+/* Masthead and colophon */
+header, nav, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
 }
 
 header {
-    width: 100%;
-    max-width: 600px; /* Max width for content */
-    margin-bottom: 2rem;
-    display: flex; /* Use flexbox for alignment */
-    justify-content: space-between; /* Space out nav and button */
-    align-items: center; /* Vertically align items */
+  justify-content: space-between;
+  padding: clamp(1rem, 2.3vw, 2.25rem) 0;
+  font-size: clamp(.9375rem, 1.4vw, 1.1875rem);
+  font-weight: 670;
 }
 
-nav {
-    display: flex;
-    justify-content: flex-start; /* Align nav links to the start */
-    gap: 1rem; /* Space between nav links */
-    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+.home { width: clamp(2.8rem, 5vw, 4rem); }
+nav a, footer a, .home {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
 }
 
-nav a {
-    color: var(--link-color);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.3s ease;
+nav a:is(:hover, [aria-current]), footer a:is(:hover, [aria-current]) {
+  text-decoration: underline .16em var(--orange);
+  text-underline-offset: .32em;
 }
-
-nav a:hover,
-nav a:focus {
-    color: var(--link-hover-color);
-}
-
-main {
-    width: 100%;
-    max-width: 600px; /* Max width for content */
-    text-align: center; /* Center content within main */
-    flex-grow: 1; /* Allow main content to grow and push footer down */
-}
-
-.content-section {
-    /* Add padding or margin as needed */
-    margin-bottom: 2rem;
-}
-
-/* Styling for the about section to align image and text */
-/* #about.content-section { */ /* Renamed class for specificity */
-.about-layout {
-    display: flex;
-    align-items: flex-start; /* Align items to the top */
-    justify-content: center; /* Horizontally center the flex items */
-    gap: 2rem; /* Increased space */
-    text-align: left; /* Keep text left-aligned */
-    flex-wrap: wrap-reverse; /* Wrap picture below text on small screens */
-}
-
-.about-left {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem; /* Space between text, social links, dynamic info */
-    max-width: 400px; /* Constrain width to allow text wrapping without affecting layout */
-}
-
-/* Keep profile picture styles */
-.profile-picture {
-    width: 100px; /* Adjust size as needed */
-    height: 100px;
-    border-radius: 50%; /* Make it circular */
-    object-fit: cover; /* Prevent image distortion */
-    border: 2px solid var(--border-color); /* Optional border */
-    flex-shrink: 0; /* Prevent image from shrinking */
-    position: relative; /* Allow nudging with top/bottom/left/right */
-    top: -150px; /* Reset to a smaller value for readjustment */
-}
-
-.about-text {
-    /* No specific styles needed currently, acts as a container */
-}
-
-/* Ensure h1 within about-text has no top margin */
-.about-text h1 {
-    margin-top: 0;
-}
-
-h1 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: var(--heading-color);
-}
-
-p {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-}
-
-.contact-info {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    margin-bottom: 1rem; /* Add space before social links */
-}
-
-.contact-info span,
-.contact-info a {
-    margin-right: 0.5rem;
-}
-
-.contact-info a {
-    color: var(--link-color);
-    text-decoration: none;
-}
-
-.contact-info a:hover {
-    color: var(--link-hover-color);
-    text-decoration: underline;
-}
-
-/* Style for section headings (initially hidden by inline style) */
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--heading-color);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
-}
-
-/* Add more styles for lists, etc., within sections as needed */
 
 footer {
-    width: 100%;
-    max-width: 600px; /* Match main content width */
-    /* margin-top: 4rem; */ /* Remove margin-top, flexbox handles spacing */
-    padding: 1rem 0; /* Add padding top and bottom */
-    border-top: 1px solid var(--border-color); /* Separator line */
-    text-align: center; /* Center footer text */
-    font-size: 0.8rem;
-    color: var(--link-color); /* Use dimmer text color */
-    margin-top: auto; /* Push footer to the bottom */
+  border-top: 2px solid;
+  padding: clamp(.65rem, 1.65vw, 1.75rem) 0;
+  font-size: 1rem;
+  font-weight: 620;
+}
+footer a:last-child { margin-left: auto; }
+
+/* Display type */
+h1 {
+  font-size: clamp(3.4rem, 9.7vw, 9rem);
+  font-weight: 880;
+  line-height: .95;
+  letter-spacing: -.045em;
+  word-spacing: .04em;
+  margin-left: -.052em;
 }
 
-#custom-cursor {
-    position: fixed; /* Position relative to the viewport */
-    width: 15px;      /* Size of the circle */
-    height: 15px;
-    border: 1px solid var(--text-color); /* Use theme color for border */
-    border-radius: 50%; /* Makes it a circle */
-    pointer-events: none; /* Allows clicks to pass through */
-    z-index: 9999;       /* Ensure it's on top */
-    /* Offset slightly so the pointer tip is centered, not the top-left */
-    transform: translate(-50%, -50%);
-    /* Optional: Add a smooth transition */
-    transition: transform 0.1s ease-out; /* Adjust timing as needed */
-    opacity: 1; /* Start visible */
-    transition: transform 0.1s ease-out, opacity 0.2s ease-out; /* Add opacity transition */
-    left: -100px; /* Start off-screen */
-    top: -100px;
+h1 i, .spread h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-style: italic;
+  font-weight: 640;
+  letter-spacing: -.038em;
 }
 
-/* Optional: Change cursor appearance on hoverable elements (like links) */
-body a:hover ~ #custom-cursor {
-    width: 25px; /* Make it slightly larger */
-    height: 25px;
-    background-color: rgba(224, 224, 224, 0.2); /* Add a subtle background */
-    /* Consider theming this background color too */
+h1 span { color: var(--orange); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4em;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 670;
+  text-decoration: none;
+  padding: .83em 1.4em;
+  border-radius: 5em;
 }
 
-/* Link around initials */
-.initials-link {
-    text-decoration: none;
-    color: inherit; /* Inherit color from .initials */
+.button::after, .external::after {
+  content: '';
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background: var(--orange);
+  mask: url('images/arrow.svg') center / contain no-repeat;
 }
 
-/* Initials Styling */
-.initials {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--initials-color);
-    /* Adjust margin/padding as needed */
+.button:hover { background: var(--orange); color: var(--ink); }
+.button:hover::after { background: currentColor; }
+
+/* The portrait sits directly on the footer rule. */
+.cover {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
 }
 
-/* Theme Toggle Button */
-#theme-toggle {
-    background: none;
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    padding: 0;
-    cursor: pointer;
-    border-radius: 4px;
-    width: 32px; /* Square size */
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+.cover h1 { font-size: min(11.5vw, 10.45rem); line-height: .86; }
+.cover h1 i { display: block; }
+.cover div { padding: 3rem 0 var(--space); }
+.cover p, .lead {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  line-height: 1.3;
+  letter-spacing: -.035em;
 }
+.cover p { margin: 1.35em 0 1.25em; max-width: 20em; text-wrap: balance; }
+.cover img { width: 100%; align-self: end; }
 
-#theme-toggle:hover {
-    background-color: var(--button-hover-bg);
+/* About and projects */
+.inside { padding: var(--space) 0; }
+.story, .spread { display: grid; gap: 6%; }
+.story { grid-template-columns: 58% 36%; align-items: center; }
+.story h1 { font-size: min(8.5vw, 7.75rem); }
+.story p { max-width: 32em; margin-top: 1.1em; text-wrap: pretty; }
+.story img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.spread {
+  grid-template-columns: 31% 63%;
+  border-top: 2px solid;
+  margin-top: var(--space);
+  padding-top: calc(var(--space) * .55);
 }
+.spread h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1; }
+article + article, .external + .external { border-top: 1px solid var(--rule); }
+article + article { margin-top: 1.6em; padding-top: 1.6em; }
+h3, .policy h2 { font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.15; letter-spacing: -.04em; }
+article p { margin-top: .5em; max-width: 58ch; text-wrap: pretty; }
+.dates { color: #5b5853; font-size: 1rem; }
+summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .6em 0; }
+summary::marker { color: #b6300a; }
+summary:hover, .external:hover { text-decoration: underline .12em var(--orange); }
+.external {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55em;
+  padding: 1em 0;
+  text-decoration: none;
+  font-size: clamp(1.125rem, 1.85vw, 1.625rem);
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+.external::after { transform: rotate(-45deg); margin-right: .27em; }
+.spread .external:first-child { padding-top: .35em; }
 
-/* Theme Icons inside button */
-.theme-icon {
-    width: 18px; /* Adjust icon size */
-    height: 18px;
+/* Contact */
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 0 var(--space);
 }
+.contact h1 { font-size: min(17vw, 15.5rem); }
+.email {
+  margin: .85em 0;
+  font-size: min(6.7vw, 4rem);
+  font-weight: 550;
+  letter-spacing: -.026em;
+  text-decoration: underline .08em var(--orange);
+  overflow-wrap: anywhere;
+}
+.email:hover { text-decoration-color: currentColor; }
+.socials { display: flex; gap: 2em; }
+.socials .external { border: 0; }
 
-/* Hide one icon based on JS */
-.moon-icon {
-    /* display: none;  Set by JS */
-}
-.sun-icon {
-    /* display: none;  Set by JS */
-    filter: invert(1); /* Invert the colors */
-}
+/* Privacy */
+.policy { width: min(100%, 40rem); margin-inline: auto; overflow-wrap: anywhere; }
+.policy h1 { font-size: min(14vw, 6rem); }
+.policy h2 { margin: 1.4em 0 .4em; }
+.policy .dates { margin: 1.6em 0 2.5em; }
 
-/* Styling for Social Icons */
-.social-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.social-icon {
-    display: inline-flex; /* Use flex for centering icon/text if needed */
-    align-items: center;
-    justify-content: center;
-    width: 32px; /* Size of the icon button */
-    height: 32px;
-    border-radius: 50%; /* Circular icons */
-    background-color: var(--button-bg);
-    /* color: var(--button-text); */ /* No longer needed for text */
-    text-decoration: none;
-    /* font-size: 0.8rem; */ /* No longer needed for text */
-    /* font-weight: bold; */ /* No longer needed for text */
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-    padding: 6px; /* Add padding around the image */
-}
-
-/* Style the image inside the social icon link */
-.social-icon img {
-    display: block; /* Remove extra space below image */
-    width: 100%;   /* Make image fill the padded space */
-    height: 100%;
-    object-fit: contain; /* Ensure icon aspect ratio is maintained */
-    transition: filter 0.3s ease; /* Add transition for filter */
-    filter: invert(1); /* Invert by default (dark mode) */
-}
-
-/* Slightly enlarge specific icons if needed */
-.instagram-icon-link img {
-    transform: scale(1.5); /* Make 10% larger */
-}
-
-/* UN-Invert social icons in light mode */
-body.light-mode .social-icon img {
-    /* filter: invert(1); */ /* Old rule - remove */
-    filter: invert(0); /* Or filter: none; */
-}
-
-.social-icon:hover {
-    background-color: var(--button-hover-bg);
-}
-
-/* Styling for Dynamic Info Placeholders */
-.dynamic-info {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    margin-top: 0.5rem;
-}
-
-.dynamic-info p {
-    margin-bottom: 0.3rem;
-}
-
-.dynamic-info .icon {
-    margin-right: 0.5em;
-    /* Consider using SVG icons here too */
-}
-
-/* Experience Section Styling */
-.experience-section {
-    margin-top: 3rem; /* Space above experience boxes */
+@media (max-width: 40rem), (max-aspect-ratio: 1/1) {
+  .cover {
     display: flex;
     flex-direction: column;
-    gap: 1rem; /* Space between boxes */
-}
-
-.experience-box {
-    background-color: var(--button-bg); /* Use button background for contrast */
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: space-between; /* Push dates to the right */
-    align-items: center;
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-}
-
-/* Optional hover effect */
-/* .experience-box:hover {
-    background-color: var(--button-hover-bg);
-} */
-
-.job-info {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-}
-
-.job-title {
-    font-weight: bold;
-    color: var(--text-color);
-    font-size: 1rem;
-}
-
-.company-name {
-    font-size: 0.9rem;
-    color: var(--link-color);
-}
-
-.job-dates {
-    font-size: 0.9rem;
-    color: var(--link-color);
-    text-align: right;
-    white-space: nowrap; /* Prevent dates from wrapping */
-    margin-left: 1rem; /* Ensure space between info and dates */
-}
-
-/* Project Section Styling */
-.project-subheading {
-    font-size: 1.2rem;
-    color: var(--heading-color);
-    margin-top: 2.5rem; /* Space above subheading */
-    margin-bottom: 1rem;
-    text-align: left; /* Align subheadings left */
-    /* border-bottom: 1px solid var(--border-color); */ /* Removed */
-    /* padding-bottom: 0.3rem; */ /* Removed */
-}
-
-/* Align first subheading better */
-#projects h3:first-of-type {
-    margin-top: 1.5rem;
-}
-
-.project-box {
-    background-color: var(--button-bg); /* Use button background for contrast */
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin-bottom: 1rem; /* Space between boxes */
-    /* Removed flex display from experience box */
-    text-align: left; /* Align text left within the box */
-    transition: background-color 0.3s ease;
-    border: 1px solid var(--border-color);
-}
-
-.project-info {
-    /* Container for project details */
-}
-
-.project-title {
-    display: block; /* Ensure it takes full width */
-    font-weight: bold;
-    color: var(--text-color);
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-}
-
-.project-description {
-    font-size: 0.95rem;
-    color: var(--text-color);
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-}
-
-.project-tech {
-    font-size: 0.85rem;
-    color: var(--link-color); /* Dimmer color for tech used */
-    font-style: italic;
-}
-
-/* Styling for image on About page */
-.about-page-image {
-    display: block; /* Needed for margin auto centering */
-    margin: 1.5rem auto; /* Add vertical space and center horizontally */
-    max-width: 60%; /* Reduced size */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 15px; /* Adjust for desired roundness */
-    border: 1px solid var(--border-color); /* Optional border */
-}
-
-/* Style link within about page paragraph */
-#about p a {
-    color: inherit; /* Use the parent paragraph's text color */
-    /* text-decoration: underline; */ /* Keep default underline or uncomment to enforce */
-}
-
-/* Contact Page Specific Styles */
-.contact-links {
-    margin-top: 2rem; /* Space above buttons */
-    display: flex;
-    flex-direction: row;
-    justify-content: center; /* Center buttons horizontally */
-    gap: 1.5rem; /* Adjust space between buttons */
-}
-
-.contact-button {
-    display: inline-flex; /* Align icon and text */
-    align-items: center;
-    justify-content: center;
-    width: 100px; /* Doubled size */
-    height: 100px;
-    border-radius: 50%;
-    background-color: var(--button-bg);
-    text-decoration: none;
-    border: 1px solid var(--border-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
-    padding: 20px; /* Increased padding for larger size */
-}
-
-.contact-button:hover {
-    background-color: var(--button-hover-bg);
-}
-
-.contact-button img {
-    width: 100%; /* Let image fill the padded area */
-    height: 100%;
-    object-fit: contain;
-    transition: filter 0.3s ease;
-    filter: invert(1); /* Invert icons in dark mode by default */
-}
-
-/* UN-Invert contact button icons in light mode */
-body.light-mode .contact-button img {
-    filter: invert(0);
-}
-
-/* Add more space below experience section */
-.experience-section {
-    margin-bottom: 2.5rem;
-}
-
-/* Certifications Section - horizontal layout */
-.certifications-row {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    align-items: stretch;
-    margin-top: 0.5rem;
-}
-
-.cert-box {
-    background-color: var(--button-bg);
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    border: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1.2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    text-decoration: none;
-    color: var(--text-color);
-    transition: background-color 0.3s, box-shadow 0.3s;
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.cert-box:hover, .cert-box:focus {
-    background-color: var(--button-hover-bg);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-    color: var(--link-hover-color);
-}
-
-.cert-badge {
-    width: 70px;
-    height: 70px;
-    object-fit: contain;
-    border-radius: 6px;
-    background: #fff;
-    border: 1px solid var(--border-color);
-    flex-shrink: 0;
-}
-
-.cert-info {
-    display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: flex-start;
-    flex: 1;
+  }
+  .cover div { padding: 2.25rem 0 1rem; }
+  .cover h1 { font-size: min(22vw, 10rem); }
+  .cover p { margin: 1.15em 0; max-width: 19em; }
+  .cover img { width: min(92%, 24rem); align-self: center; }
 }
 
-.cert-title {
-    font-weight: bold;
-    font-size: 1.05rem;
-    margin-bottom: 0.4rem;
-    color: var(--heading-color);
+@media (min-width: 40.01rem) and (max-aspect-ratio: 1/1) {
+  .cover h1 { font-size: min(16vw, 10rem); }
+  .cover p { max-width: 35vw; font-size: min(3vw, 2rem); }
+  .cover img { width: 54%; align-self: end; margin-top: max(-21vw, -14rem); }
 }
 
-.cert-desc {
-    font-size: 0.92rem;
-    color: var(--text-color);
-    margin-top: 0.1rem;
-    text-align: left;
+@media (min-width: 40.01rem) and (max-aspect-ratio: 4/5) {
+  .cover img { width: min(80%, 65svh - 25vw); margin-top: 0; }
 }
 
-@media (max-width: 800px) {
-    .cert-box {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 0.7rem;
-        padding: 1.2rem 0.7rem;
-    }
-    .cert-info {
-        align-items: center;
-    }
-    .cert-desc {
-        text-align: left;
-    }
-    .experience-section {
-        margin-bottom: 1.5rem;
-    }
+@media (min-aspect-ratio: 5/3) {
+  header, footer { padding-block: 1vw; }
 }
 
-/* --- Responsive Design --- */
-@media (max-width: 600px) {
-    body {
-        padding: 1rem; /* Reduce body padding */
-    }
+@media (max-width: 48rem) {
+  .story, .spread { grid-template-columns: 1fr; gap: 2rem; }
+  .story img { width: min(100%, 26rem); }
+  .story h1, .inside > h1 { font-size: 15vw; }
+  .spread h2 { font-size: 2.6rem; }
+  .socials { flex-direction: column; width: 100%; gap: 0; }
+  .socials .external + .external { border-top: 1px solid var(--rule); }
+}
 
-    /* Homepage About Section adjustments */
-    .about-layout {
-        gap: 1rem; /* Reduce gap when potentially wrapped */
-    }
-
-    .about-left {
-        text-align: center; /* Center text when stacked */
-        max-width: 100%; /* Allow text block to take full width when stacked */
-        /* Re-center social icons */
-        align-items: center;
-    }
-    
-    .social-links {
-        justify-content: center; /* Center social icons within the .about-left block */
-    }
-    
-    .profile-picture {
-         /* Optionally reduce size further on mobile */
-        /* width: 80px; 
-           height: 80px; */
-        /* margin-top: 0; */ /* Already handled by position static */
-        /* top: 0; */ /* Already handled by position static */
-        position: static; /* Reset position: relative */
-        top: auto; /* Explicitly reset top offset */
-    }
-
-    /* Contact Page Icons adjustments */
-    .contact-links {
-        flex-direction: column; /* Stack vertically */
-        align-items: center; /* Center items horizontally when stacked */
-        gap: 1rem; /* Adjust vertical gap */
-    }
-
-    .contact-button {
-        width: 80px; /* Reduce size slightly */
-        height: 80px;
-        padding: 15px;
-    }
-
-    /* About Page Image adjustments */
-    .about-page-image {
-        max-width: 80%; /* Allow image to be larger relative to small screen */
-    }
-
-    /* Experience/Project Box adjustments */
-    .experience-box,
-    .project-box {
-        padding: 1rem 1.2rem; /* Reduce padding slightly */
-        flex-direction: column; /* Stack job info and dates if needed */
-        align-items: flex-start; /* Align items left when stacked */
-        gap: 0.5rem;
-    }
-
-    .job-dates {
-         text-align: left; /* Align dates left when stacked */
-         margin-left: 0;
-         font-size: 0.8rem; /* Slightly smaller */
-    }
-
-    .project-subheading {
-        text-align: center; /* Center subheadings on mobile */
-    }
-
-    /* Add space above footer on mobile */
-    .experience-section {
-        margin-bottom: 2rem; 
-    }
-} 
+@media (max-width: 24rem) {
+  header, nav { gap: .75rem; font-size: .875rem; }
+  .home { width: 2.4rem; }
+}
