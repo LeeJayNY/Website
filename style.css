@@ -980,10 +980,10 @@ main {
     }
     .hero-copy { display: contents; }
     .hero .now { grid-area: now; justify-self: start; }
-    .hero h1 { grid-area: name; }
+    .hero h1 { grid-area: name; align-self: start; }
     .hero .intro { grid-area: intro; }
     .hero .btn-row { grid-area: btn; }
-    .hero .portrait { grid-area: pic; }
+    .hero .portrait { grid-area: pic; align-self: start; margin-top: 2rem; }
     .about-grid { grid-template-columns: 1fr; }
     /* Phones: work history before the liam.json card */
     .about-grid .jobs { order: -1; }
