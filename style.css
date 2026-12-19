@@ -956,16 +956,37 @@ main {
     .home { gap: 1.75rem; padding-block: 1.75rem 2.5rem; }
     .hero { grid-template-columns: 1fr; gap: 1.375rem; }
     .portrait {
-        order: -1;
-        justify-self: start;
-        width: 7.5rem;
+        justify-self: end;
+        width: clamp(5.5rem, 26vw, 7.5rem);
         aspect-ratio: 1;
         border-radius: 18px;
         --zoom: 2.6;
         --x: 73;
         --y: 21;
     }
+    /* Phone hero: the avatar sits beside the name instead of above the copy.
+       .hero-copy dissolves into the grid, so .hero becomes the size container
+       for the "now" chip's container queries. */
+    .hero {
+        container-type: inline-size;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "now   now"
+            "name  pic"
+            "intro intro"
+            "btn   btn";
+        gap: 0 1rem;
+        align-items: center;
+    }
+    .hero-copy { display: contents; }
+    .hero .now { grid-area: now; justify-self: start; }
+    .hero h1 { grid-area: name; }
+    .hero .intro { grid-area: intro; }
+    .hero .btn-row { grid-area: btn; }
+    .hero .portrait { grid-area: pic; }
     .about-grid { grid-template-columns: 1fr; }
+    /* Phones: work history before the liam.json card */
+    .about-grid .jobs { order: -1; }
     .photo { max-width: 20rem; }
     .project-grid { grid-template-columns: 1fr; }
     .job { grid-template-columns: 1fr; }
