@@ -972,18 +972,18 @@ main {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
             "now   now"
-            "name  pic"
-            "intro intro"
+            "name  name"
+            "intro pic"
             "btn   btn";
         gap: 0 1rem;
         align-items: center;
     }
     .hero-copy { display: contents; }
     .hero .now { grid-area: now; justify-self: start; }
-    .hero h1 { grid-area: name; align-self: start; }
+    .hero h1 { grid-area: name; }
     .hero .intro { grid-area: intro; }
     .hero .btn-row { grid-area: btn; }
-    .hero .portrait { grid-area: pic; align-self: start; margin-top: 2rem; }
+    .hero .portrait { grid-area: pic; align-self: center; margin-top: clamp(0.875rem, 2vh, 1.375rem); }
     .about-grid { grid-template-columns: 1fr; }
     /* Phones: work history before the liam.json card */
     .about-grid .jobs { order: -1; }
