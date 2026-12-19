@@ -1,89 +1,97 @@
-# Design notes — "VISOR"
+# Design notes — round three
 
 ## Concept
 
-The site is what Liam's avatar sees through its visor. Everything visual is lifted
-from that one illustration: the deep forest green becomes the page, the swirling
-sage lines behind the figure become a slow, living contour field, and the small red
-HUD readout floating in front of the visor becomes the single accent colour, used
-for anything "live" (current role, clocks, focus, hover). Heavy expanded Archivo
-for names and headings, JetBrains Mono for readouts and labels, corner brackets as
-the recurring motif. It is deliberately not the neon-green-terminal look that most
-cybersecurity portfolios reach for.
+A quiet, product-grade page: deep green, one mint accent, one typeface (Inter), and
+the drifting contour map behind everything. The reference points are Linear, Stripe
+and Apple, so the design leans on spacing, type scale and a few soft glassy cards
+rather than decoration. Nothing blinks, scrambles or pretends to be a terminal.
 
-Light mode is the same idea printed on sage paper rather than an inverted afterthought.
+- **Colour.** Near-black green base (`#060e0b`), mint accent (`#a6f0cd`), white and
+  soft gray-green text. The only glows are green. There is no red, orange, coral or
+  amber in the CSS, JS or favicon.
+- **Type.** Inter only, self-hosted (`fonts/inter-latin.woff2`, one variable file,
+  SIL Open Font License), so there is no request to Google Fonts. No monospace.
+- **Motion.** Content eases up once on load, cards get a faint sheen under the
+  pointer, buttons lift by a pixel. That is all of it.
 
-## What changed
+## Background
 
-**Structure**
-- Same five URLs (`index`, `about`, `projects`, `contact`, `privacy`) plus a new `404.html`.
-- Home: full-width name, avatar in a HUD frame with a live New York clock, a ticker
-  of tools, **career timeline**, certifications, "currently building", contact CTA.
-- Experience is now a gantt chart on a real 2013 → today axis. Bar positions are
-  computed from the existing dates; the overlap (TenX Tools during Manor Abstract)
-  and the two Cornerstone stints are visible at a glance. "Present" tracks today's date.
-- Projects: the homelab paragraph became a **rack**. Each unit is one service from
-  the original write-up with its purpose. The Review Website card is redacted,
-  because the copy says it is under wraps.
-- About: photo, the original bio split into paragraphs, and "off the clock" tiles
-  pulled from that same bio (35+ countries, sports, games, guitar).
-- Contact: big typographic rows instead of icon buttons. GitHub and Instagram were
-  only on the home page before; they are listed here too. Copy-email button.
-- Privacy: restyled as a numbered document. Text is unchanged.
+The contour field is Opus's round-one idea, rebuilt here: marching squares over 3D
+value noise on a canvas (`initContours()` in `js/main.js`). Tuned to be calm:
 
-**Interactions** (all optional, all progressive enhancement)
-- Custom cursor reworked into a **reticle**: four brackets trail the pointer and lock
-  on to whatever is clickable. The native cursor stays.
-- Contour field bends away from the pointer and drifts with scroll.
-- Command palette: `Ctrl/⌘ K` or `/`. Pages, theme, sound, copy email, socials.
-- Theme toggle kept (same `localStorage` key, dark default), set before first paint.
-- Live clock kept, including the "Currently … for me." line.
-- Sound: tiny synthesized UI ticks, **off by default**, toggle in the footer. No audio files.
-- Avatar tilts in 3D, name decodes on load, cards get a spotlight, cross-page view transitions.
-- On phones the nav becomes a bottom dock.
+- Lines are mint at low opacity, every fourth one slightly heavier, like a real topo map.
+- It morphs slowly and drifts sideways, capped at about 30fps, and pauses in
+  background tabs.
+- A CSS mask keeps it strongest in the top-right corner and quieter behind the copy.
+- The pointer brightens the lines near it a little. No colour change.
+- The terrain carries over between pages instead of jumping to a new map.
+- `prefers-reduced-motion` gets a single still frame, and the load animations are off.
 
-**Housekeeping**
-- Removed `valentine.html`, `images/heart.gif`, `images/yippee.gif`,
-  `images/valentine.jpg`, `sounds/love.mp3`, `sounds/error.mp3` and the `sounds/` dir.
-- Removed icon images that are no longer referenced (GitHub, X, Instagram, Discord,
-  email, sun/moon). Links are typographic now; theme icons are inline SVG.
-- `images/google-cybersecurity.png` (432 KB, mostly transparent margin) replaced by a
-  trimmed 400px `google-cybersecurity.webp` (18 KB). Added `images/avatar.webp`
-  (41 KB) for the hero; `logo.jpeg` is kept for the social-share image.
-- Fixed the "Tessaract" typo (Tesseract OCR).
-- Added meta description, Open Graph tags, JSON-LD Person, SVG favicon, skip link.
-- `CNAME` and `.github/workflows/static.yml` are untouched.
+## What changed since round one
 
-**Accessibility and speed**
-- Semantic landmarks, one `h1` per page, alt text, visible focus rings, AA contrast in both themes.
-- `prefers-reduced-motion` turns off the reticle, tilt, decode, ticker scroll and
-  field animation (the field renders one static frame).
-- With JavaScript off every page still reads completely; JS-only controls stay hidden.
-- No frameworks, no build. One CSS file, one JS file, two Google Fonts. The canvas
-  runs at ~30fps, pauses in background tabs, and caps device pixel ratio.
+**Removed:** the red HUD accent everywhere, corner brackets, the scan-line over the
+avatar, the reticle cursor, the command palette, sound, the name-decode effect, the
+ticker, the "redacted / under wraps" stamp, the rack LEDs, mono labels and `/slash`
+nav names, the live clocks, the light theme and its toggle, the Archivo and
+JetBrains Mono fonts. `js/main.js` went from 573 lines to about 250.
+
+**Home** is now one screen on a laptop (a short scroll on a phone) and holds only:
+the "Now" line (IT Manager at Hampton Jitney, Sep 2025 – Present), the name, the
+two-line intro, the **Get in touch** button, the avatar, and the three
+certifications with their badge images, each linking to its credential. No social
+links.
+
+**About** has the photo, the full bio and the work history (moved off the home page).
+
+**Projects** keeps every project and its text. The homelab services are a simple grid.
+
+**Contact** is the only page with socials: email (with a copy button), GitHub,
+X/Twitter @LeeJayCrypto, Instagram and Discord, all with the original URLs.
+
+**Privacy** is restyled; the policy text is unchanged. **404** is kept.
+
+The footer is one line: name, "Cybersecurity and IT · 2026", and the Privacy link.
+
+## The goatee
+
+`images/avatar-goatee.png` is generated from `images/logo.jpeg` by
+`tools/make-avatar-goatee.py` (Pillow). The original file is untouched, and only a
+74 × 60 px patch around the chin and upper lip differs from it.
+
+How it is drawn, so it reads as part of the artwork and not a sticker:
+
+- **Flat fill** in a dark brown a touch warmer than the head hair, with a **darker
+  crescent** under the chin: the same two-tone cel shading the hair uses.
+- The **chin outline is redrawn** about 2 px further out, in the original's heavy
+  black line, so the beard has volume instead of sitting inside the old jaw.
+- The cheek-side edge continues the existing lower-lip line back to the jaw, as a
+  thin tapering dark line with two small tufts.
+- The fill is multiplied by the ink that was already there, which keeps the
+  original line work and its anti-aliasing on top of the beard.
+- Shapes are splines rendered at 8× and scaled down, so edges match the softness of
+  the source.
+- **Moustache:** a slim, lighter-brown wedge resting on the mouth line, matching
+  the lighter moustache in the real photo. Run the script with `--no-moustache` to
+  drop it.
+
+The site uses a WebP copy in the hero and a small head crop in the nav. The PNG is
+the social-share image.
 
 ## Facts
 
-Nothing was invented. Jobs, dates, certifications, project descriptions and links
-all come from the previous pages; some sentences were shortened or split.
-Three things I derived rather than copied, so you can veto them:
-- The hero readout says "Role: IT Manager, Hampton Jitney", taken from the experience list.
-- Homelab "VM" tags are only on TrueNAS, Kali Linux and Ubuntu, the three the text calls VMs.
-- Project chips say "In progress" / "Past project", mirroring the old
-  "Currently Working On" / "Previously Worked On" headings.
+Nothing was invented. All text comes from the existing pages. Two wording notes:
+
+- The home page writes the third certification as "Microsoft Azure Fundamentals
+  (AZ-900)", as in the brief; the badge alt text keeps "Microsoft Certified".
+- Discord is labelled "Discord profile" because the site only has the numeric
+  profile URL, not a handle.
 
 ## Worth checking
 
-- The bio still says "26 year old". I left it as written; it may be out of date.
-- The avatar is zoomed about 10% inside its frame, which crops the small sparkle
-  mark in the bottom-left corner of the original image.
-- The Discord link is shown as "Discord profile" because the site only has the
-  numeric profile URL, not a handle.
-
-## What I'd do next
-
-- Per-project links (repos, write-ups, screenshots) once there is something public to point at.
-- A one-page PDF résumé generated from the same content (a print stylesheet is already started).
-- A proper 1200×630 social-share image instead of the square avatar.
-- Self-host the two fonts to drop the Google Fonts request.
-- A short homelab write-up with a real network diagram; the rack is ready to link to it.
+- The avatar artwork itself still has its red visor tag and beanie stripe. That is
+  the drawing, not the site palette, so it was left alone. The same goes for the
+  red CompTIA badge and the jersey in the About photo.
+- The bio still says "26 year old", as written.
+- `tools/` and this file are published along with the site, because the workflow
+  uploads the whole repository.
