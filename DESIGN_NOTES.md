@@ -1,85 +1,109 @@
-# Design notes — "Contour" (opus-5.5 branch)
+# Design notes — "Evergreen" (opus-5.5, round three)
 
 ## Concept
 
-The whole site is built out of the LH avatar. That illustration has a deep-green
-background with flowing topographic lines and a red heads-up display on the
-visor. I turned those into the design system: a live **topographic contour map**
-behind every page (marching squares over 3D noise, drawn on a canvas), forest
-green with paper-white type, and **HUD red** for anything that's live, current
-or interactive. Underneath it's a security-ops field manual: a "subject" frame
-around the portrait, a service-record timeline, verified credentials, a
-classified project, and a working terminal.
+A calm, tech-company portfolio: one deep green, one mint accent, and the
+topographic contour field from round one moving slowly underneath. The
+reference points were Linear, Stripe and Apple product pages. That means one
+clean sans (Geist), a lot of space, a small number of glassy bordered cards,
+soft mint glows, and short, quiet motion. The contour map is the one piece of
+personality, and everything else steps back so it can carry the page.
 
-Type: **Bricolage Grotesque** for display and body (it has character without
-being a gimmick) and **JetBrains Mono** for labels, data and nav. The surname
-and page titles use a **scan-line fill**, so they read like a HUD readout.
+- **Palette:** base `#061611` (deep forest green) with soft radial glows in the
+  same family; mint `#a8ebcb` / `#c6f5de` for the accent (the primary button,
+  live dots, links, focus rings, icons); whites and green-tinted greys for
+  text. No orange, red, coral or amber anywhere in the UI.
+- **Type:** Geist 400–700 for everything. Geist Mono shows up only for dates
+  (`Sep 2025 — Present`, the experience dates), the way Linear uses it.
+- **Surfaces:** a `.card` is a translucent green panel with a 1px hairline
+  border, a faint top sheen and backdrop blur, so the contour lines show
+  through softly.
+- **Motion:** each block fades up once on load (0.8s, staggered by about 60ms)
+  and the background drifts. Nothing else moves. With
+  `prefers-reduced-motion: reduce`, the load animation is off and the canvas
+  draws one static frame.
 
-## What changed
+## Pages
 
-- **Removed** `valentine.html`, `images/heart.gif`, `images/yippee.gif`,
-  `images/valentine.jpg`, `sounds/love.mp3`, `sounds/error.mp3` (and the empty
-  `sounds/` dir). Nothing links to them. Also removed the PNG/SVG icons that
-  nothing uses anymore (`github*.png`, `twitter.png`, `instagram.png`,
-  `discord.png`, `email.png`, `moon/sun.png|svg`); icons are now inline SVG.
-- **Untouched:** `CNAME`, `.github/workflows/static.yml`.
-- **Home** (`index.html`): a big type hero with a HUD-framed avatar, an
-  "at a glance" strip (live New York clock, current role, what I'm learning,
-  certs), and a scrolling marquee of the stack. **Experience** is a to-scale
-  Gantt timeline from 2013 to now. The overlapping TenX/Manor years and the
-  split Cornerstone stints are finally easy to see, and the current bar grows
-  with the calendar. Below that: **certifications** as tilting, holo-sheen
-  cards that link to Credly and Microsoft Learn, an **On the bench** teaser of
-  projects, and a "Say hello" CTA.
-- **About:** the bio is split into a lead line and paragraphs (same facts),
-  plus a taped polaroid of the photo, stats (26 / 35+ countries / 3 certs) and
-  "Off the clock" cards (sports, games, guitar, travel).
-- **Projects:** numbered case cards with Active/Archived badges and tech
-  chips. The homelab gets a **stack diagram** showing each service and VM with
-  its role. The review website is shown as a **CLASSIFIED** card with redaction
-  bars, since its blurb says it's under wraps.
-- **Contact:** a huge email address with a copy-to-clipboard button, plus
-  cards for Email, Discord, X, GitHub and Instagram.
-- **Privacy:** restyled as a document with a sticky table of contents and
-  numbered sections. The text is unchanged.
-- **New `404.html`**, which GitHub Pages serves for missing URLs. It uses
-  root-absolute asset paths, so it works at any depth.
-- **Terminal easter egg:** press `/` (or `` ` ``, or Ctrl/⌘+K, or the `>_`
-  button) to open a real little shell. Commands: `help`, `whoami`, `ls`,
-  `cd <page>`, `experience`, `certs`, `socials`, `email`, `neofetch`, `time`,
-  `theme`, `clear`, `exit`, plus a few jokes (`sudo`, `rm`). It has history
-  (↑/↓) and tab-completion.
-- **Cursor:** the old laggy dot is gone. On mouse devices, a red reticle now
-  follows *alongside* the native cursor and locks into a diamond over anything
-  clickable. Under the cursor, the contour lines glow red like sonar.
-- **Theme:** dark (forest night) and light (survey-chart paper). The choice is
-  saved, and an inline head script applies it before first paint so there's no
-  flash.
-- **Images:** recompressed `logo.jpeg` (136K → 44K) and `image.jpg`
-  (164K → 60K), and resized `google-cybersecurity.png` (424K → 36K).
+- **Home** (`index.html`), about one screen on desktop: a pill eyebrow, the name,
+  a two-line intro, a single **Get in touch** button that goes to
+  `contact.html`, and the avatar. Below that are two cards: **Now** (IT Manager,
+  Hampton Jitney, Sep 2025 to present) and **Certifications** (Security+,
+  Google Cybersecurity Professional, AZ-900, each with its badge image and a
+  link to the issuer's verification page). No socials. On phones the avatar
+  becomes a small head-and-shoulders crop above the name, so the face and
+  goatee stay readable.
+- **About:** the full bio (same wording, split into paragraphs), the photo, a
+  facts strip (26 / 35+ countries / 3 certs) and the full work history as a
+  clean list, with the current role highlighted.
+- **Projects:** cards for the current and previous projects. The homelab card
+  lists every service and VM, with its role, in a small grid. The review site
+  is marked "Under wraps" in plain words, without the old redaction effect.
+- **Contact:** the only place socials appear. It has a large email card with
+  **Send an email** and **Copy address**, then GitHub, X/Twitter, Instagram
+  and Discord, all using the original URLs. A small line shows Liam's current
+  New York time (JS only).
+- **Privacy:** the policy text is unchanged. It's restyled as a single
+  document card with a sticky "On this page" table of contents.
+- **404:** a big soft "404", one line of copy, and Home / Get in touch
+  buttons. It uses root-absolute asset paths, so it works at any depth on
+  GitHub Pages.
 
-## Accessibility and performance
+## What changed since round one
 
-- Semantic landmarks, a skip link, one `h1` per page, descriptive alt text,
-  `aria-current` on the nav, and "opens in a new tab" hints for screen readers.
-- Visible `:focus-visible` rings. The terminal is a native `<dialog>` that
-  traps focus, closes with Esc, and returns focus when it closes.
-- Colour contrast checked at roughly 5:1 or better for body and muted text in
-  both themes.
-- `prefers-reduced-motion` turns off the canvas animation (one static frame
-  instead), the reticle, the tilt, scrambles, reveals and the marquee.
-- Scrambled headings keep their real text in an `sr-only` span.
-- No framework and no build step: one CSS file and one deferred JS file. The
-  canvas runs at about 24fps, pauses when the tab is hidden, and starts during
-  idle time.
-- Verified at 1440px and 390px: no console errors, no broken
-  images/links/anchors (103 refs checked), and no horizontal overflow.
+- **Removed everything "hacker":** the terminal and its `/` shortcut, the HUD
+  brackets and corner frames, scan-line text fills, the "classified" stamp and
+  redaction bars, `data-scramble` glitch text, the crosshair reticle cursor,
+  tilt cards, the stack marquee, the live seconds clock, `/path`-style nav and
+  `~/crumbs`, plus mono labels everywhere. `js/main.js` went from about 620
+  lines to about 220.
+- **Removed every red/orange accent:** the HUD-red `--accent`, the red cursor
+  sonar on the contour field, and the red dot in the favicon. The favicon is
+  now a mint "LH" tile.
+- **Homepage cut to one screen.** The experience timeline moved to About, the
+  project teaser was dropped (Projects is in the nav), and the CTA band was
+  folded into the single hero button. The light/dark toggle was dropped, so
+  the site is dark only.
+- **Contour background, tuned calmer:** the terrain is broader (spatial scale
+  0.0034 → 0.0026), it evolves at less than half the old speed (0.045 → 0.02)
+  and runs at 30fps, the lines are thin mint at 10% (index lines 20%), and the
+  pointer interaction is gone. A soft vignette keeps the lines quiet behind
+  text. It still pauses when the tab is hidden and renders a static frame
+  under reduced motion. The canvas sits on a transparent `body` over the
+  `html` background, so it shows on every page.
+- **Fonts:** Bricolage Grotesque + JetBrains Mono → Geist (+ Geist Mono for
+  dates).
 
-## What I'd do next
+## The goatee (`images/avatar-goatee.png`)
 
-- Self-host the two fonts (woff2 subsets) to drop the Google Fonts round-trip.
-- Add a proper 1200×630 Open Graph card image. It currently uses the avatar.
-- Write short case studies per project (screenshots of the homelab dashboard,
-  a before/after title report), linked from the project cards.
-- If Liam wants it, add a "Now" or "Writing" section for homelab and security
-  notes. The design already has a slot for it in the home page rhythm.
+`images/logo.jpeg` is untouched. The edited copy is generated by a small
+Pillow script (`/usr/bin/python3`, not committed):
+
+1. I traced the chin and jaw at 8–14× zoom with a pixel grid to get the
+   profile outline: upper lip at about x 290, lower lip at x 300, chin point
+   at about (312, 305) and the jaw line running up and back from about
+   (331, 304).
+2. The goatee shape is a Catmull-Rom spline. Its front and bottom edges sit
+   about 1px outside the existing chin outline, with one small tuft at the chin
+   point, and it tapers back along the jaw. The back edge is slightly ragged
+   and sweeps up toward the mouth corner. The top edge sits just under the
+   lower-lip crease, which reads as a soul patch joining in.
+3. Colours were sampled from the art. Fill `#4E3A32` is a little darker and
+   warmer than the illustration's grey-brown hair, to match the dark-brown
+   goatee in the real photo. A cel-shadow band of `#342621` follows the chin
+   curve under the jaw, with small hair points along its edge.
+4. The outline matches the face line: about 1.5px of warm near-black
+   (`#1C100F`) around the silhouette, plus a thinner, softer line where the
+   beard meets skin.
+5. The light mustache is a slim crescent at 85% opacity resting on the upper
+   lip. It stops short of the lip edge and tapers into the mouth corner.
+   Afterwards, the original dark mouth-line pixels are copied back on top so
+   the lips stay crisp.
+6. Everything is rendered at 12× inside a 70×67px box around the chin, then
+   box-downsampled and composited, so the edges anti-alias the same way the
+   original's do.
+
+I checked each pass side by side with the original at 4×, at 1:1, and on the
+live page at 2× DPR. The rest of the illustration is unchanged, including the
+red HUD panel and beanie stripe, which are part of Liam's own art rather than
+UI accents.
