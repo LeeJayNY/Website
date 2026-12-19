@@ -758,11 +758,12 @@ main {
     gap: 0.5rem 1rem;
 }
 .project .desc { max-width: 42rem; text-wrap: pretty; }
+.project .desc sub { position: relative; bottom: -0.25em; font-size: 0.75em; line-height: 0; vertical-align: baseline; }
 .project .tags { margin-top: auto; padding-top: 0.5rem; }
 
 .services {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     margin-top: 0.75rem;
     border: 1px solid var(--line);

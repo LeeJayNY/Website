@@ -44,46 +44,83 @@
             <section class="project-group rise" style="--i:2" aria-labelledby="current-title">
                 <h2 class="label" id="current-title"><span aria-hidden="true">// </span>Currently working on</h2>
 
-                <article class="card project" id="homelab">
-                    <div class="project-head">
-                        <h3>Homelab — Proxmox Bare-Metal Server</h3>
-                        <span class="pill"><span class="dot is-live" aria-hidden="true"></span>In progress</span>
-                    </div>
-                    <p class="desc">Built a Proxmox VE bare-metal server on a repurposed gaming PC to create a virtualized homelab environment.</p>
-                    <ul class="services" aria-label="What the homelab runs">
-                        <li><strong>TrueNAS</strong><span>VM with ZFS for redundant, fault-tolerant storage</span></li>
-                        <li><strong>Immich</strong><span>Automated mobile media backups</span></li>
-                        <li><strong>Jellyfin</strong><span>Private media storage and streaming</span></li>
-                        <li><strong>Pi-hole</strong><span>DNS-level ad blocking</span></li>
-                        <li><strong>Home Assistant</strong><span>Smart device automation</span></li>
-                        <li><strong>Ollama</strong><span>Local AI development</span></li>
-                        <li><strong>Tailscale</strong><span>Secure remote access via a mesh VPN</span></li>
-                        <li><strong>Kali Linux</strong><span>VM for penetration testing</span></li>
-                        <li><strong>Ubuntu</strong><span>VM hosting custom Discord bots and multiplayer game servers</span></li>
-                    </ul>
-                </article>
-
                 <div class="project-grid">
                     <article class="card project" id="title-report">
                         <div class="project-head">
                             <h3>Title Report Automation Tool</h3>
                             <span class="pill"><span class="dot is-live" aria-hidden="true"></span>In progress</span>
                         </div>
-                        <p class="desc">Tool aimed at assisting in creating Title Reports. Helps users automate processes and document creation. With goals of using AI in the future to further automate.</p>
+                        <p class="desc">An AI-assisted tool that turns a 40–230 page title-search packet, mostly scanned PDFs, into a finished one-page title report: current owner, source of title, legal description, and every open mortgage with its full assignment history. A vision model reads the scanned pages, every extracted fact records its source page and a confidence score, and flagged items have to be reviewed before the Word report is generated.</p>
                         <ul class="tags" aria-label="Tech used">
                             <li>Python</li>
-                            <li>Tesseract OCR</li>
+                            <li>Claude API</li>
+                            <li>Vision AI</li>
+                            <li>React</li>
                         </ul>
                     </article>
 
-                    <article class="card project" id="review-site">
+                    <article class="card project" id="ai-assistant">
                         <div class="project-head">
-                            <h3>Review Website</h3>
+                            <h3>Self-Hosted AI Assistant</h3>
+                            <span class="pill"><span class="dot is-live" aria-hidden="true"></span>Running 24/7</span>
+                        </div>
+                        <p class="desc">A personal AI agent (Hermes Agent) running around the clock on my homelab. It talks over Discord, including voice; controls my smart home through Home Assistant; and sends a morning briefing. It also watches the homelab and alerts me when something goes down, and backs itself up nightly to the NAS. Local LLMs on my own GPUs serve as a fallback.</p>
+                        <ul class="tags" aria-label="Tech used">
+                            <li>Python</li>
+                            <li>LLMs</li>
+                            <li>llama.cpp</li>
+                            <li>Home Assistant</li>
+                            <li>Discord</li>
+                        </ul>
+                    </article>
+
+                    <article class="card project" id="smart-glasses">
+                        <div class="project-head">
+                            <h3>Smart-Glasses Voice Assistant</h3>
                             <span class="pill"><span class="dot is-live" aria-hidden="true"></span>In progress</span>
                         </div>
-                        <p class="desc">A site I'm working on with a couple of friends. Don't want to reveal too many details about it yet.</p>
+                        <p class="desc">A voice-first app for Even Realities G2 smart glasses. Hold the ring and talk; the audio is transcribed on my server with Whisper, sent to my AI agent, and the answer streams back onto the lens.</p>
+                        <ul class="tags" aria-label="Tech used">
+                            <li>TypeScript</li>
+                            <li>Even Hub</li>
+                            <li>Whisper</li>
+                            <li>Python</li>
+                        </ul>
+                    </article>
+
+                    <article class="card project" id="smart-home">
+                        <div class="project-head">
+                            <h3>Smart Home &amp; Wall Dashboard</h3>
+                            <span class="pill"><span class="dot is-live" aria-hidden="true"></span>In progress</span>
+                        </div>
+                        <p class="desc">Home Assistant OS with smart devices isolated on their own IoT VLAN, an ESPHome air-quality sensor logging CO<sub>2</sub>, particulates and VOCs, and a custom wall-tablet dashboard I built that combines home controls with a chat window to my AI agent.</p>
+                        <ul class="tags" aria-label="Tech used">
+                            <li>Home Assistant</li>
+                            <li>ESPHome</li>
+                            <li>UniFi</li>
+                            <li>Python</li>
+                            <li>JavaScript</li>
+                        </ul>
                     </article>
                 </div>
+
+                <article class="card project" id="homelab">
+                    <div class="project-head">
+                        <h3>Homelab: Proxmox Bare-Metal Server</h3>
+                        <span class="pill"><span class="dot is-live" aria-hidden="true"></span>In progress</span>
+                    </div>
+                    <p class="desc">A Proxmox VE server built on a repurposed gaming PC hosts my virtualized homelab.</p>
+                    <ul class="services" aria-label="What the homelab runs">
+                        <li><strong>TrueNAS</strong><span>ZFS storage for redundant, fault-tolerant storage, plus nightly backups</span></li>
+                        <li><strong>Jellyfin</strong><span>Private media streaming</span></li>
+                        <li><strong>Local LLMs</strong><span>llama.cpp on a VM with a passed-through GPU</span></li>
+                        <li><strong>Home Assistant OS</strong><span>Smart-home hub in its own VM</span></li>
+                        <li><strong>Tailscale</strong><span>Secure remote access through a mesh VPN subnet router</span></li>
+                        <li><strong>UniFi network</strong><span>Segmented IoT VLAN with firewall zones</span></li>
+                        <li><strong>Kali Linux</strong><span>Penetration-testing VM</span></li>
+                        <li><strong>Ubuntu</strong><span>VM for Discord bots and game servers</span></li>
+                    </ul>
+                </article>
             </section>
 
             <section class="project-group rise" style="--i:3" aria-labelledby="previous-title">

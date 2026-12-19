@@ -1,5 +1,20 @@
 # Design notes — round four
 
+## Round five (two small changes)
+
+- **Moustache and goatee are now two separate shapes.** The strip that joined them
+  at the corner of the mouth is gone and the original `logo.jpeg` pixels are back
+  in its place. The moustache ends in a rounded tip just past the mouth corner; the
+  goatee has a rounded top corner. About 15 px of bare skin separates them in the
+  1024 px artwork, which is about 9 px in the desktop hero and 5 px in the 120 px
+  phone avatar. Colour, shading and outline style are unchanged.
+  `avatar-goatee.png` and `avatar-goatee.webp` were regenerated.
+- **Projects** now uses the approved text: Title Report, Self-Hosted AI Assistant,
+  Smart-Glasses Voice Assistant, Smart Home & Wall Dashboard and the Homelab, with
+  TenX Tools and Azeroth unchanged. The Review Website card and Immich, Pi-hole
+  and Ollama are removed. The homelab card sits last so the four text cards pair
+  up, and its grid is four columns wide for its eight entries.
+
 ## Concept
 
 The round-three page, pushed toward **developer**: the calm of a product site with
@@ -77,9 +92,8 @@ is the same image at full size for the hero; the PNG is the social-share image.
 - **Colour.** A dark, warm brown (`rgb(80, 49, 34)`) with a deeper shadow tone
   (`rgb(52, 30, 21)`). It is clearly darker than the head hair, as in the photo.
 - **Moustache.** A band about 11 px thick sitting on the mouth line, from the
-  profile under the nose back past the corner of the mouth, where it turns down
-  and joins the goatee as a narrow strip. So it reads as a moustache from the
-  side, and as one connected beard shape at small sizes.
+  profile under the nose back past the corner of the mouth, where it ends in a
+  rounded tip. It no longer joins the goatee (see round five above).
 - **Drawn like the rest of the art.** Flat fill; a darker cel-shaded band along
   the bottom of the moustache and a darker crescent under the chin; the heavy
   black silhouette redrawn 1 to 2 px further out at the lip and chin so the hair
