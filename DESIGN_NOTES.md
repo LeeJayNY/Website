@@ -1,97 +1,115 @@
-# Design notes — round three
+# Design notes — round four
 
 ## Concept
 
-A quiet, product-grade page: deep green, one mint accent, one typeface (Inter), and
-the drifting contour map behind everything. The reference points are Linear, Stripe
-and Apple, so the design leans on spacing, type scale and a few soft glassy cards
-rather than decoration. Nothing blinks, scrambles or pretends to be a terminal.
+The round-three page, pushed toward **developer**: the calm of a product site with
+the vocabulary of a dev tool. Reference points are GitHub, Vercel, VS Code and
+Raycast. Deep green, one mint accent, the drifting contour map, and a small, fixed
+set of code-flavoured details that repeat across pages. Nothing is typed into,
+nothing blinks or scrambles, and there is no terminal.
 
 - **Colour.** Near-black green base (`#060e0b`), mint accent (`#a6f0cd`), white and
-  soft gray-green text. The only glows are green. There is no red, orange, coral or
-  amber in the CSS, JS or favicon.
-- **Type.** Inter only, self-hosted (`fonts/inter-latin.woff2`, one variable file,
-  SIL Open Font License), so there is no request to Google Fonts. No monospace.
-- **Motion.** Content eases up once on load, cards get a faint sheen under the
-  pointer, buttons lift by a pixel. That is all of it.
+  soft gray-green text. One extra green, `--comment` (`#86b59f`), for the comment
+  labels. There is no red, orange, coral or amber in the CSS, JS or favicon.
+- **Type.** Inter for everything you read. Geist Mono for small labels and metadata
+  only: section labels, dates, handles, tags, status chips, the footer. Both are
+  self-hosted variable fonts under the SIL Open Font License, so there is no request
+  to a font CDN. Geist Mono adds 23 KB.
+- **Shape.** Corners came in from 20px and full pills to 14px cards, 10px buttons
+  and 6px chips, which is most of what makes it read "tool" instead of "brochure".
+- **Motion.** Unchanged: content eases up once, cards get a faint sheen under the
+  pointer, buttons lift by a pixel.
+
+## The dev details (and where they stop)
+
+Five things, used the same way everywhere:
+
+1. **`<LH />` monogram** in the top-left, typeset in Geist Mono: white letters,
+   mint brackets that part by a pixel on hover. It replaces the avatar thumbnail,
+   links home, and is labelled "LH, Liam Halloran, home" for screen readers.
+2. **Comment labels.** Every small section label is written as `// certifications`,
+   `// experience`, `// currently working on`, `// email`. The slashes are hidden
+   from screen readers, so they hear the plain heading.
+3. **Commit history.** The home page "now" line is laid out like one entry in a
+   commit log: node, ref, message, date. The work history on About uses the same
+   idea as a vertical rail with one node per job, the current one filled in.
+4. **Monospace metadata.** Dates, handles, tech tags, "view credential", the 404
+   number (with its slashed zero) and the footer.
+5. **One editor card**, on About only: `liam.json`, with a file tab, line numbers
+   and two syntax colours from the green family. Every value in it is already on
+   the page. To a screen reader it is a single image with a plain-language label.
+
+Left out on purpose: anything you can type into, easter eggs, green-on-black text,
+HUD brackets, scan-lines, glitch effects, a custom cursor, fake file paths or
+prompts, and hacker wording. The email address on Contact was tried in monospace
+and put back in Inter, because at that size it looked like a typewriter.
 
 ## Background
 
-The contour field is Opus's round-one idea, rebuilt here: marching squares over 3D
-value noise on a canvas (`initContours()` in `js/main.js`). Tuned to be calm:
+The contour field is unchanged from round three: marching squares over 3D value
+noise on a canvas (`initContours()` in `js/main.js`), mint lines at low opacity,
+about 30fps, paused in background tabs, a still frame under
+`prefers-reduced-motion`.
 
-- Lines are mint at low opacity, every fourth one slightly heavier, like a real topo map.
-- It morphs slowly and drifts sideways, capped at about 30fps, and pauses in
-  background tabs.
-- A CSS mask keeps it strongest in the top-right corner and quieter behind the copy.
-- The pointer brightens the lines near it a little. No colour change.
-- The terrain carries over between pages instead of jumping to a new map.
-- `prefers-reduced-motion` gets a single still frame, and the load animations are off.
+## What changed since round three
 
-## What changed since round one
+- **Facial hair** redrawn darker, with a real moustache (next section).
+- **Privacy links removed** from every footer, including the one on the privacy
+  page itself. `privacy.html` is still there and still loads at its URL; nothing
+  links to it.
+- **Brand** is the `<LH />` monogram. `images/avatar-goatee-head.webp` is deleted
+  because nothing used it any more.
+- **X** now points to `https://x.com/LeeJay`, labelled "X" with the handle
+  "@LeeJay". The old handle is gone everywhere.
+- **`tools/` removed.** The script that draws the facial hair is no longer in the
+  repository.
+- **Home** has the same content and is still one screen on a laptop. The avatar is
+  cropped a little tighter (and is slightly larger on phones) so the face reads.
+- **About** gained a second row: the `liam.json` card beside the work history.
+- **Footer** is one line of text.
 
-**Removed:** the red HUD accent everywhere, corner brackets, the scan-line over the
-avatar, the reticle cursor, the command palette, sound, the name-decode effect, the
-ticker, the "redacted / under wraps" stamp, the rack LEDs, mono labels and `/slash`
-nav names, the live clocks, the light theme and its toggle, the Archivo and
-JetBrains Mono fonts. `js/main.js` went from 573 lines to about 250.
+## The goatee and moustache
 
-**Home** is now one screen on a laptop (a short scroll on a phone) and holds only:
-the "Now" line (IT Manager at Hampton Jitney, Sep 2025 – Present), the name, the
-two-line intro, the **Get in touch** button, the avatar, and the three
-certifications with their badge images, each linking to its credential. No social
-links.
+`images/avatar-goatee.png` is `images/logo.jpeg` with a 79 × 66 px patch redrawn
+around the mouth and chin. `logo.jpeg` itself is untouched. `avatar-goatee.webp`
+is the same image at full size for the hero; the PNG is the social-share image.
 
-**About** has the photo, the full bio and the work history (moved off the home page).
+- **Colour.** A dark, warm brown (`rgb(80, 49, 34)`) with a deeper shadow tone
+  (`rgb(52, 30, 21)`). It is clearly darker than the head hair, as in the photo.
+- **Moustache.** A band about 11 px thick sitting on the mouth line, from the
+  profile under the nose back past the corner of the mouth, where it turns down
+  and joins the goatee as a narrow strip. So it reads as a moustache from the
+  side, and as one connected beard shape at small sizes.
+- **Drawn like the rest of the art.** Flat fill; a darker cel-shaded band along
+  the bottom of the moustache and a darker crescent under the chin; the heavy
+  black silhouette redrawn 1 to 2 px further out at the lip and chin so the hair
+  has volume; one thin tapering outline along the cheek side. The fill is
+  multiplied by the ink that was already there, so the original mouth and lip
+  lines stay on top.
+- Shapes are splines rendered at 8× and scaled down, so edges are as soft as the
+  source.
 
-**Projects** keeps every project and its text. The homelab services are a simple grid.
-
-**Contact** is the only page with socials: email (with a copy button), GitHub,
-X/Twitter @LeeJayCrypto, Instagram and Discord, all with the original URLs.
-
-**Privacy** is restyled; the policy text is unchanged. **404** is kept.
-
-The footer is one line: name, "Cybersecurity and IT · 2026", and the Privacy link.
-
-## The goatee
-
-`images/avatar-goatee.png` is generated from `images/logo.jpeg` by
-`tools/make-avatar-goatee.py` (Pillow). The original file is untouched, and only a
-74 × 60 px patch around the chin and upper lip differs from it.
-
-How it is drawn, so it reads as part of the artwork and not a sticker:
-
-- **Flat fill** in a dark brown a touch warmer than the head hair, with a **darker
-  crescent** under the chin: the same two-tone cel shading the hair uses.
-- The **chin outline is redrawn** about 2 px further out, in the original's heavy
-  black line, so the beard has volume instead of sitting inside the old jaw.
-- The cheek-side edge continues the existing lower-lip line back to the jaw, as a
-  thin tapering dark line with two small tufts.
-- The fill is multiplied by the ink that was already there, which keeps the
-  original line work and its anti-aliasing on top of the beard.
-- Shapes are splines rendered at 8× and scaled down, so edges match the softness of
-  the source.
-- **Moustache:** a slim, lighter-brown wedge resting on the mouth line, matching
-  the lighter moustache in the real photo. Run the script with `--no-moustache` to
-  drop it.
-
-The site uses a WebP copy in the hero and a small head crop in the nav. The PNG is
-the social-share image.
+It was made with a short Pillow script that was kept out of the repository.
 
 ## Facts
 
-Nothing was invented. All text comes from the existing pages. Two wording notes:
+Nothing was invented. All text comes from the existing pages. Notes:
 
+- `liam.json` restates the bio: name, role, company, "New York", the three things
+  being learned from the home page intro, and sports, video games, guitar and
+  travel from the About text.
 - The home page writes the third certification as "Microsoft Azure Fundamentals
-  (AZ-900)", as in the brief; the badge alt text keeps "Microsoft Certified".
+  (AZ-900)"; the badge alt text keeps "Microsoft Certified".
 - Discord is labelled "Discord profile" because the site only has the numeric
   profile URL, not a handle.
 
 ## Worth checking
 
-- The avatar artwork itself still has its red visor tag and beanie stripe. That is
-  the drawing, not the site palette, so it was left alone. The same goes for the
-  red CompTIA badge and the jersey in the About photo.
+- `https://x.com/LeeJay` is linked as given; it was not opened to confirm it is
+  the right account.
+- The avatar artwork still has its red visor tag and beanie stripe. That is the
+  drawing, not the site palette. The same goes for the red CompTIA badge and the
+  jersey in the About photo.
 - The bio still says "26 year old", as written.
-- `tools/` and this file are published along with the site, because the workflow
-  uploads the whole repository.
+- This file is published along with the site, because the workflow uploads the
+  whole repository.
