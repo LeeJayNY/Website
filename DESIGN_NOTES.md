@@ -1,5 +1,19 @@
 # Design notes — round four
 
+## Round six (avatar colour only)
+
+- **Head hair is now a dark brown and the moustache and goatee are a darker brown.**
+  Hair: every hair pixel keeps its original brightness pattern and takes a brown
+  hue, so the mid tone goes from `rgb(99, 89, 87)` to `rgb(87, 54, 36)`, the shadow
+  tone to `rgb(46, 29, 19)` and the highlights to `rgb(105, 67, 45)`; curls, black
+  outlines and highlights are where they were. Facial hair: fill `rgb(80, 49, 34)`
+  to `rgb(62, 38, 27)`, shadow band `rgb(52, 30, 21)` to `rgb(41, 23, 16)`. Only
+  the colour changed; the shapes and the gap between moustache and goatee are the
+  round-five ones. The hair mask was built from colour plus a box around the head,
+  and no beanie, skin, visor, hoodie or background pixel was changed.
+  `avatar-goatee.png` and `avatar-goatee.webp` were regenerated; `logo.jpeg` is
+  untouched.
+
 ## Round five (two small changes)
 
 - **Moustache and goatee are now two separate shapes.** The strip that joined them
@@ -89,8 +103,8 @@ about 30fps, paused in background tabs, a still frame under
 around the mouth and chin. `logo.jpeg` itself is untouched. `avatar-goatee.webp`
 is the same image at full size for the hero; the PNG is the social-share image.
 
-- **Colour.** A dark, warm brown (`rgb(80, 49, 34)`) with a deeper shadow tone
-  (`rgb(52, 30, 21)`). It is clearly darker than the head hair, as in the photo.
+- **Colour.** A deep, warm brown (`rgb(62, 38, 27)`) with a deeper shadow tone
+  (`rgb(41, 23, 16)`), a step darker than the brown head hair (round six above).
 - **Moustache.** A band about 11 px thick sitting on the mouth line, from the
   profile under the nose back past the corner of the mouth, where it ends in a
   rounded tip. It no longer joins the goatee (see round five above).
